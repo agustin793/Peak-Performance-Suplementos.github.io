@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peak Suplementos</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-danger fs-3" href="#">PEAK PERFORMANCE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#menuProductos">Productos</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+              🛒 Carrito <span id="contador-carrito" class="badge bg-danger">0</span>
+            </a>
+          </li>
+          <!-- BOTÓN QUE ABRE EL MENÚ DE CONTACTO A LA DERECHA -->
+          <li class="nav-item">
+            <a class="nav-link text-info fw-bold" href="#" data-bs-toggle="offcanvas" data-bs-target="#menuContacto">
+              📞 Contacto
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero d-flex align-items-center text-center text-white">
+    <div class="container px-4">
+      <h1 class="fw-bold hero-titulo">Potenciá tu rendimiento</h1>
+      <p class="lead mt-3">Suplementos para alcanzar tu mejor versión</p>
+      <a href="#" class="btn btn-success btn-lg mt-4 px-4" data-bs-toggle="offcanvas" data-bs-target="#menuProductos">Ver Catálogo</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS DESTACADOS PRINCIPALES -->
+  <section id="productos" class="container py-5">
+    <h2 class="text-center text-white mb-5 fw-bold">Productos Destacados</h2>
+    <div class="row g-4 px-2">
+
+      <!-- CARD 1 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card bg-dark text-white h-100">
+          <div class="card-img-container">
+            <img src="img/proteina.png" class="card-img-top" alt="Proteína Premium">
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title">Proteína</h5>
+              <p class="card-text text-secondary">Proteína premium para recuperación muscular. $25.000</p>
+            </div>
+            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Whey Protein" data-precio="25000" data-imagen="img/proteina.png">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-sm-6 col-md-4">
+        <div class="card bg-dark text-white h-100">
+          <div class="card-img-container">
+            <img src="img/creatina.png" class="card-img-top" alt="Creatina">
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title">Creatina</h5>
+              <p class="card-text text-secondary">Más fuerza y rendimiento en cada entrenamiento. $18.000</p>
+            </div>
+            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Creatina" data-precio="18000" data-imagen="img/creatina.png">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="col-sm-6 col-md-4 mx-auto">
+        <div class="card bg-dark text-white h-100">
+          <div class="card-img-container">
+            <img src="img/preentreno.png" class="card-img-top" alt="Pre Entreno">
+          </div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title">Pre Entreno</h5>
+              <p class="card-text text-secondary">Energía explosiva para entrenamientos intensos. $22.000</p>
+            </div>
+            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Pre Entreno" data-precio="22000" data-imagen="img/preentreno.png">
+              Agregar al carrito
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENÚ DESPLEGABLE (OFFCANVAS) DE PRODUCTOS (CATEGORÍAS Y MARCAS) -->
+  <div class="offcanvas offcanvas-start bg-dark text-white border-end border-danger" tabindex="-1" id="menuProductos" style="width: 100%; max-width: 600px;">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title fw-bold text-danger">Catálogo de Productos</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p class="text-secondary mb-4">Selecciona una categoría o tu marca favorita para filtrar los suplementos.</p>
+      <div class="row g-4">
+        
+        <!-- CATEGORIAS -->
+        <div class="col-6">
+          <h6 class="text-danger fw-bold text-uppercase border-bottom border-secondary pb-2 mb-3 fs-7">Categorías</h6>
+          <div class="list-group list-group-flush catalog-list">
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Proteína">💪 Proteínas</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Creatina">⚡ Creatinas</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Pre Entreno">🔥 Pre Entrenos</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Aminoácido">🧪 Aminoácidos</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Citrato de Magnesio">🧬 Magnesio</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Omega 3">🐟 Omega 3</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Multivitamínico y Colágeno">💊 Vitaminas</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Cafeína">☕ Cafeína</a>
+          </div>
+        </div>
+
+        <!-- MARCAS -->
+        <div class="col-6">
+          <h6 class="text-danger fw-bold text-uppercase border-bottom border-secondary pb-2 mb-3 fs-7">Marcas</h6>
+          <div class="list-group list-group-flush catalog-list mb-4">
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="STAR Nutrition">⭐ STAR</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="One Fit">☝️ One Fit</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="ENA Sport">🏅 ENA Sport</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GenTECH">🔬 GenTECH</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="BSN">🔴 BSN</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Xtrenght">❌ Xtrenght</a>
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GOLD Nutrition">🏆 GOLD</a>
+          </div>
+          <h6 class="text-danger fw-bold text-uppercase border-bottom border-secondary pb-2 mb-3 fs-7">Accesorios</h6>
+          <div class="list-group list-group-flush catalog-list">
+            <a href="#" class="list-group-item list-group-item-action bg-dark text-white border-0 py-2 btn-filtro" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Shaker">🥤 Shakers</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL CATÁLOGO (CON LAS 15 PLACAS) -->
+  <div class="modal fade" id="modalCatalogo" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content bg-dark text-white border border-danger">
+        <div class="modal-header border-bottom border-secondary">
+          <h4 class="modal-title fw-bold text-white" id="tituloCatalogo">Suplementos</h4>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body bg-black">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3" id="contenedorTarjetas">
+            
+            <!-- REPETICIÓN DE CELDAS PLANTILLA (1 AL 15) -->
+            <!-- CELDA X1 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X1.png" class="card-img-top" alt="X1"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X1</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $1</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X1" data-precio="1" data-imagen="img/X1.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X2 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X2.png" class="card-img-top" alt="X2"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X2</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $2</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X2" data-precio="2" data-imagen="img/X2.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X3 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X3.png" class="card-img-top" alt="X3"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X3</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $3</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X3" data-precio="3" data-imagen="img/X3.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X4 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X4.png" class="card-img-top" alt="X4"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X4</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $4</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X4" data-precio="4" data-imagen="img/X4.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X5 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X5.png" class="card-img-top" alt="X5"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X5</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $5</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X5" data-precio="5" data-imagen="img/X5.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X6 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X6.png" class="card-img-top" alt="X6"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X6</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $6</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X6" data-precio="6" data-imagen="img/X6.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X7 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X7.png" class="card-img-top" alt="X7"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X7</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $7</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X7" data-precio="7" data-imagen="img/X7.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X8 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X8.png" class="card-img-top" alt="X8"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X8</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $8</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X8" data-precio="8" data-imagen="img/X8.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X9 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X9.png" class="card-img-top" alt="X9"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X9</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $9</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X9" data-precio="9" data-imagen="img/X9.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X10 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X10.png" class="card-img-top" alt="X10"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X10</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $10</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X10" data-precio="10" data-imagen="img/X10.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X11 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X11.png" class="card-img-top" alt="X11"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X11</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $11</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X11" data-precio="11" data-imagen="img/X11.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X12 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X12.png" class="card-img-top" alt="X12"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X12</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $12</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X12" data-precio="12" data-imagen="img/X12.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X13 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X13.png" class="card-img-top" alt="X13"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X13</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $13</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X13" data-precio="13" data-imagen="img/X13.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X14 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X14.png" class="card-img-top" alt="X14"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X14</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $14</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X14" data-precio="14" data-imagen="img/X14.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+            <!-- CELDA X15 -->
+            <div class="col">
+              <div class="card bg-dark text-white h-100 hover-danger">
+                <div class="card-img-container"><img src="img/X15.png" class="card-img-top" alt="X15"></div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                  <div><h6 class="card-title fw-bold text-white">X15</h6><p class="card-text text-secondary fs-7">Descripción corta del producto. $15</p></div>
+                  <button class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="X15" data-precio="15" data-imagen="img/X15.png">Agregar</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal fade" id="modalCarrito" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h5 class="modal-title">🛒 Carrito de Compras</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="carrito-contenido" class="mb-3">
+            <p class="text-secondary">Tu carrito está vacío.</p>
+          </div>
+          
+          <h4 class="mb-4 fw-bold">Total: $<span id="total-carrito">0</span></h4>
+
+          <!-- FORMULARIO DIRECTO A WHATSAPP -->
+          <form id="formulario-pedido">
+            <div class="mb-3">
+              <label class="form-label fw-bold text-danger">Nombre Completo</label>
+              <input type="text" id="pedido-nombre" class="form-control bg-black text-white border-secondary" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold text-danger">Dirección de Entrega</label>
+              <input type="text" id="pedido-direccion" class="form-control bg-black text-white border-secondary" placeholder="Ej: Av. Aconquija 1200, Yerba Buena" required>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label d-block mb-2 fw-bold text-danger">Métodos de Pago Aceptados</label>
+              <div class="d-flex gap-2 flex-wrap">
+                <div class="pago-opcion"><img src="img/visa.png" alt="Visa"></div>
+                <div class="pago-opcion"><img src="img/mastercard.png" alt="Mastercard"></div>
+                <div class="pago-opcion"><img src="img/mercadopago.png" alt="Mercado Pago"></div>
+                <div class="pago-opcion"><img src="img/naranjax.png" alt="Naranja X"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 py-2 fw-bold fs-5">
+              🚀 Enviar Pedido por WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE (OFFCANVAS) DE CONTACTO (DERECHA) -->
+  <div class="offcanvas offcanvas-end bg-dark text-white border-start border-info" tabindex="-1" id="menuContacto" style="width: 100%; max-width: 400px;">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h4 class="offcanvas-title fw-bold text-info">Contacto y Redes</h4>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      
+      <div class="mb-4 mt-3">
+        <h6 class="fw-bold text-white mb-1 fs-5">📍 Dónde estamos</h6>
+        <p class="text-secondary">San Miguel de Tucumán, Tucumán</p>
+      </div>
+      
+      <div class="mb-4">
+        <h6 class="fw-bold text-white mb-1 fs-5">⏰ Horarios de atención</h6>
+        <p class="text-secondary">Lunes a Sábados: 09:00 a 21:00 hs</p>
+      </div>
+
+      <!-- BOTONES DE REDES (Abajo de todo) -->
+      <div class="mt-auto mb-4 d-grid gap-3">
+        
+        <!-- BOTÓN WHATSAPP -->
+        <a href="https://wa.me/543813946670" target="_blank" class="btn btn-success btn-lg fw-bold d-flex align-items-center justify-content-center">
+          💬 Escribinos por WhatsApp
+        </a>
+        
+        <!-- BOTÓN INSTAGRAM -->
+        <a href="https://www.instagram.com/peak_suplementos_/" target="_blank" class="btn btn-danger btn-lg fw-bold d-flex align-items-center justify-content-center" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: none;">
+          📸 Seguinos en Instagram
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-center text-white py-4 mt-auto">
+    <p class="mb-0">© 2026 Peak Performance Suplementos</p>
+  </footer>
+
+  <!-- JS BOOTSTRAP Y SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

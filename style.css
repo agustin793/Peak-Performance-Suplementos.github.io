@@ -1,0 +1,177 @@
+/* ==========================================
+   1. ESTILOS GENERALES Y CUERPO
+   ========================================== */
+body {
+  background-color: #494949;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 16px; /* Base equilibrada */
+}
+
+h1, h2, h5 {
+  color: rgb(252, 247, 247);
+}
+
+/* ==========================================
+   2. NAVBAR Y HERO (RESPONSIVO)
+   ========================================== */
+.navbar {
+  border-bottom: 1px solid red;
+}
+
+.navbar-brand {
+  letter-spacing: 2px;
+}
+
+.hero {
+  min-height: 60vh;
+  height: auto;
+  background-image: url('img/banner.png');
+  background-size: cover;
+  background-position: center;
+  padding: 60px 0;
+}
+
+.hero-titulo {
+  font-size: calc(1.8rem + 2.5vw);
+}
+
+/* ==========================================
+   3. TARJETAS (CARDS) OPTIMIZADAS
+   ========================================== */
+.card {
+  background-color: #181818 !important;
+  border: 2px solid #ff0000;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgb(255, 249, 249);
+}
+
+.card-img-container {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background-color: #111;
+}
+
+.card img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================
+   4. BOTONES Y OPCIONES DE PAGO
+   ========================================== */
+.btn-success {
+  background-color: red !important;
+  border: none !important;
+}
+
+.btn-success:hover {
+  background-color: #cc0000 !important;
+}
+
+.pago-opcion {
+  width: 60px;
+  height: 60px;
+  background-color: #111;
+  border: 1px solid red;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.pago-opcion img {
+  width: 38px;
+  height: auto;
+  object-fit: contain;
+}
+
+#formulario-pedido input {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+#formulario-pedido input::placeholder {
+  color: #a0a0a0 !important;
+}
+
+/* ==========================================
+   5. OPTIMIZACIÓN ULTRA-COMPACTA PARA CELULARES
+   ========================================== */
+@media (max-width: 575.98px) {
+  /* Achicamos la tipografía general para que no se vea tosco */
+  body {
+    font-size: 14px;
+  }
+
+  /* Reducimos el tamaño del banner principal */
+  .hero {
+    min-height: 40vh;
+    padding: 30px 0;
+  }
+  .hero-titulo {
+    font-size: 1.8rem;
+  }
+  .hero p {
+    font-size: 1rem !important;
+  }
+
+  /* Títulos de secciones más estéticos y menos gigantes */
+  h2.text-center {
+    font-size: 1.5rem !important;
+    margin-bottom: 25px !important;
+  }
+
+  /* Contenedores de imágenes de productos más chicos */
+  .card-img-container {
+    height: 150px;
+    padding: 10px;
+  }
+
+  /* Ajustes en los textos internos de las celdas */
+  .card-title {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .card-text {
+    font-size: 0.8rem !important;
+  }
+
+  /* Botones más sutiles y menos altos */
+  .btn-lg {
+    padding: 8px 20px;
+    font-size: 1rem;
+  }
+  .btn-carrito {
+    font-size: 0.85rem;
+    padding: 6px;
+  }
+
+  /* Reducimos márgenes generales de las secciones para ganar pantalla */
+  .py-5 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Modales más estilizados y pegados a los bordes */
+  .modal-dialog {
+    margin: 8px;
+  }
+  .modal-body {
+    padding: 12px;
+  }
+}
