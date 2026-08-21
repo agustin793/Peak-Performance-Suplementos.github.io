@@ -8,7 +8,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   overflow-x: hidden;
-  font-size: 16px; /* Base equilibrada */
+  font-size: 16px;
 }
 
 h1, h2, h5 {
@@ -46,6 +46,7 @@ h1, h2, h5 {
   background-color: #181818 !important;
   border: 2px solid #ff0000;
   transition: 0.3s;
+  cursor: pointer;
 }
 
 .card:hover {
@@ -71,7 +72,7 @@ h1, h2, h5 {
 }
 
 /* ==========================================
-   4. BOTONES Y OPCIONES DE PAGO
+   4. BOTONES, INPUTS Y SELECTORES
    ========================================== */
 .btn-success {
   background-color: red !important;
@@ -101,24 +102,39 @@ h1, h2, h5 {
   object-fit: contain;
 }
 
-#formulario-pedido input {
+#formulario-pedido input,
+#formulario-pedido select,
+#contenedorOpcionesGel select {
   background-color: #000 !important;
   color: #fff !important;
 }
+
 #formulario-pedido input::placeholder {
   color: #a0a0a0 !important;
 }
 
+#formulario-pedido select option,
+#contenedorOpcionesGel select option {
+  background-color: #121212;
+  color: #fff;
+}
+
 /* ==========================================
-   5. OPTIMIZACIÓN ULTRA-COMPACTA PARA CELULARES
+   5. MINIATURAS DEL MODAL DE DETALLE
+   ========================================== */
+.miniatura-container:hover {
+  border-color: #dc3545 !important;
+  transform: scale(1.05);
+  transition: 0.2s;
+}
+
+/* ==========================================
+   6. OPTIMIZACIÓN ULTRA-COMPACTA PARA CELULARES
    ========================================== */
 @media (max-width: 575.98px) {
-  /* Achicamos la tipografía general para que no se vea tosco */
   body {
     font-size: 14px;
   }
-
-  /* Reducimos el tamaño del banner principal */
   .hero {
     min-height: 40vh;
     padding: 30px 0;
@@ -126,23 +142,10 @@ h1, h2, h5 {
   .hero-titulo {
     font-size: 1.8rem;
   }
-  .hero p {
-    font-size: 1rem !important;
-  }
-
-  /* Títulos de secciones más estéticos y menos gigantes */
-  h2.text-center {
-    font-size: 1.5rem !important;
-    margin-bottom: 25px !important;
-  }
-
-  /* Contenedores de imágenes de productos más chicos */
   .card-img-container {
     height: 150px;
     padding: 10px;
   }
-
-  /* Ajustes en los textos internos de las celdas */
   .card-title {
     font-size: 0.95rem;
     margin-bottom: 4px;
@@ -150,28 +153,218 @@ h1, h2, h5 {
   .card-text {
     font-size: 0.8rem !important;
   }
-
-  /* Botones más sutiles y menos altos */
-  .btn-lg {
-    padding: 8px 20px;
-    font-size: 1rem;
-  }
-  .btn-carrito {
-    font-size: 0.85rem;
-    padding: 6px;
-  }
-
-  /* Reducimos márgenes generales de las secciones para ganar pantalla */
-  .py-5 {
-    padding-top: 2rem !important;
-    padding-bottom: 2rem !important;
-  }
-
-  /* Modales más estilizados y pegados a los bordes */
   .modal-dialog {
     margin: 8px;
   }
   .modal-body {
     padding: 12px;
+  }
+}
+
+/* ==========================================
+   7. EXTRAS Y ANIMACIONES DEL MENÚ
+   ========================================== */
+.fs-7 {
+  font-size: 0.85rem;
+}
+
+.btn-link:hover {
+  color: #fff !important;
+}
+
+@keyframes entradaMenu {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.offcanvas.show .menu-animado {
+  animation: entradaMenu 0.5s ease forwards;
+  opacity: 0;
+}
+
+.menu-delay-1 { animation-delay: 0.1s; }
+.menu-delay-2 { animation-delay: 0.25s; }
+.menu-delay-3 { animation-delay: 0.4s; }
+
+.btn-categoria {
+  background-color: #121212 !important;
+  transition: all 0.3s ease;
+  border-color: #333 !important;
+}
+
+.btn-categoria:hover {
+  background-color: #1f1f1f !important;
+  border-color: #dc3545 !important;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(220, 53, 69, 0.25);
+}
+
+.btn-filtro-general,
+.btn-filtro-gel {
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-width: 1.5px;
+}
+
+.btn-filtro-general:hover,
+.btn-filtro-gel:hover {
+  transform: translateY(-2px);
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.menu-logo-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.brand-logo-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 1px;
+}
+
+/* --- BARRA SUPERIOR DESLIZANTE (TICKER) --- */
+.top-ticker-bar {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 10rem; /* Aumenta este valor (ej. 5rem, 8rem, 100px) para separar más */
+  animation: ticker-slide 20s linear infinite;
+}
+
+@keyframes ticker-slide {
+  0% {
+    transform: translateX(100vw); /* Arranca totalmente a la derecha, fuera de la pantalla */
+  }
+  100% {
+    transform: translateX(-100%); /* Termina saliendo completamente por la izquierda */
+  }
+}
+
+.ticker-item {
+  padding: 0 2rem; /* Puedes subirlo a 3rem, 40px, etc. */
+}
+
+@keyframes ticker-animation {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.tarjeta-producto .card-body {
+  position: relative;
+}
+
+.control-cantidad {
+  min-height: 34px;
+}
+
+.tarjeta-producto .control-cantidad,
+.tarjeta-producto .producto-carrito-panel {
+  display: none !important;
+}
+
+.tarjeta-producto.panel-carrito-visible .control-cantidad,
+.tarjeta-producto.panel-carrito-visible .producto-carrito-panel {
+  display: flex !important;
+}
+
+.tarjeta-producto.panel-carrito-visible .producto-carrito-panel {
+  display: block !important;
+}
+
+.btn-cantidad {
+  width: 32px;
+  height: 30px;
+  line-height: 1;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.producto-carrito-panel {
+  border-top: 1px solid #555;
+  padding-top: 8px;
+  font-size: 0.75rem;
+}
+
+.panel-producto-activo small,
+.panel-carrito-lista span {
+  display: block;
+  color: #aaa;
+  margin-top: 3px;
+}
+
+.panel-carrito-lista {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #444;
+}
+
+.panel-carrito-lista span + span {
+  margin-top: 2px;
+}
+
+#carrito-contenido .control-cantidad {
+  min-width: 94px;
+}
+
+.detalle-control-carrito {
+  border-top: 1px solid #555;
+  padding-top: 12px;
+}
+
+.detalle-resumen-carrito {
+  color: #aaa;
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #444;
+}
+
+.detalle-resumen-carrito span {
+  display: block;
+  margin-top: 3px;
+}
+
+.carrito-lateral {
+  width: min(380px, 92vw);
+}
+
+.detalle-item-carrito {
+  min-height: 28px;
+}
+
+.detalle-item-carrito span {
+  flex: 1;
+}
+
+.detalle-item-carrito .btn-quitar-producto,
+.carrito-lateral .btn-quitar-producto {
+  color: #ff3344 !important;
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.carrito-lateral #carrito-contenido-lateral > div {
+  gap: 8px;
+}
+
+@media (max-width: 767.98px) {
+  .carrito-lateral {
+    width: 88vw;
   }
 }

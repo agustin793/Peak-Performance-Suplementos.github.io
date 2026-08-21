@@ -1,116 +1,506 @@
-const contadorCarrito = document.getElementById("contador-carrito");
-const carritoContenido = document.getElementById("carrito-contenido");
-const totalCarritoElemento = document.getElementById("total-carrito");
-
+// ==========================================
+// 1. LÓGICA DEL CARRITO DE COMPRAS
+// ==========================================
 let carrito = [];
 
-function actualizarCarrito() {
-  carritoContenido.innerHTML = "";
-  let total = 0;
+const contadorCarrito = document.getElementById("contador-carrito");
+const contenedorCarrito = document.getElementById("carrito-contenido");
+const totalCarrito = document.getElementById("total-carrito");
+const contenedorCarritoLateral = document.getElementById("carrito-contenido-lateral");
+const totalCarritoLateral = document.getElementById("total-carrito-lateral");
+const formularioPedido = document.getElementById("formulario-pedido");
 
-  if (carrito.length === 0) {
-    carritoContenido.innerHTML = `
-      <p class="text-secondary">Tu carrito está vacío.</p>
-    `;
-  }
+document.querySelectorAll(".btn-carrito").forEach(boton => {
+  boton.textContent = "Detalles del producto";
+  boton.dataset.accion = "detalles";
+  boton.removeAttribute("data-bs-toggle");
+  boton.removeAttribute("data-bs-target");
+});
 
-  carrito.forEach((producto, index) => {
-    total += producto.precio;
-    carritoContenido.innerHTML += `
-      <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-        <div class="d-flex align-items-center">
-          <img src="${producto.imagen}" width="60" class="rounded me-3">
-          <div>
-            <h6 class="mb-0 fw-bold text-white">${producto.nombre}</h6>
-            <small class="text-secondary">$${producto.precio.toLocaleString("es-AR")}</small>
-          </div>
-        </div>
-        <button class="btn btn-sm btn-danger btn-eliminar" data-index="${index}">X</button>
-      </div>
-    `;
-  });
-
-  if (totalCarritoElemento) {
-    totalCarritoElemento.textContent = total.toLocaleString("es-AR");
-  }
-  if (contadorCarrito) {
-    contadorCarrito.textContent = carrito.length;
-  }
-
-  const botonesEliminar = document.querySelectorAll(".btn-eliminar");
-  botonesEliminar.forEach(boton => {
-    boton.addEventListener("click", () => {
-      const index = boton.dataset.index;
-      carrito.splice(index, 1);
-      actualizarCarrito();
-    });
+const menuProductos = document.getElementById("menuProductos");
+const panelCarritoLateral = document.getElementById("panelCarritoLateral");
+if (menuProductos && panelCarritoLateral) {
+  menuProductos.addEventListener("show.bs.offcanvas", () => {
+    bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).show();
   });
 }
 
-// ESCUCHA DE CLICKS EN BOTONES DE AGREGAR (CON DELEGACIÓN PARA MANEJAR MODALES DINÁMICOS)
+// Controles de cantidad y paneles de carrito dentro de cada tarjeta.
 document.addEventListener("click", (e) => {
-  if (e.target && e.target.classList.contains("btn-carrito")) {
-    const boton = e.target;
-    const producto = {
-      nombre: boton.dataset.nombre,
-      precio: Number(boton.dataset.precio),
-      imagen: boton.dataset.imagen
-    };
-    carrito.push(producto);
-    actualizarCarrito();
+  const boton = e.target.closest(".btn-carrito");
+  if (boton) {
+    if (boton.dataset.accion === "detalles") return;
+    if (boton.closest("[data-es-gel=\"true\"]")) return;
+    const nombre = boton.getAttribute("data-nombre");
+    const precio = parseFloat(boton.getAttribute("data-precio"));
+    const imagen = boton.getAttribute("data-imagen");
+    agregarAlCarrito(nombre, precio, imagen);
+    e.stopPropagation();
+    return;
+  }
+
+  const control = e.target.closest("[data-accion-cantidad]");
+  if (control) {
+    const tarjeta = control.closest(".tarjeta-producto");
+    if (tarjeta.getAttribute("data-es-gel") === "true") {
+      tarjeta.click();
+      e.stopPropagation();
+      return;
+    }
+    const nombre = tarjeta.getAttribute("data-titulo");
+    const precio = parseFloat(tarjeta.getAttribute("data-precio"));
+    const imagen = tarjeta.getAttribute("data-img1");
+    const item = carrito.find(producto => producto.nombre === nombre);
+
+    if (control.dataset.accionCantidad === "sumar") {
+      agregarAlCarrito(nombre, precio, imagen);
+    } else if (item) {
+      cambiarCantidad(item.clave, -1);
+    }
+    e.stopPropagation();
+    return;
+  }
+
+  const tarjeta = e.target.closest(".tarjeta-producto");
+  if (tarjeta && !e.target.closest("button, a, select")) {
+    tarjeta.classList.toggle("panel-carrito-visible");
   }
 });
 
-// LÓGICA PARA ASIGNAR LOS FILTROS DEL CATÁLOGO
-document.addEventListener('DOMContentLoaded', () => {
-  const botonesFiltro = document.querySelectorAll(".btn-filtro");
-  const tituloCatalogo = document.getElementById("tituloCatalogo");
+function claveProducto(nombre, opciones = {}) {
+  return [nombre, opciones.formula || "", opciones.sabor || ""].join("|");
+}
 
-  botonesFiltro.forEach(boton => {
-    boton.addEventListener("click", () => {
-      const filtroSeleccionado = boton.dataset.filtro;
-      if (tituloCatalogo) {
-        tituloCatalogo.textContent = `Filtrado por: ${filtroSeleccionado}`;
+function agregarAlCarrito(nombre, precio, imagen, opciones = {}, cantidad = 1) {
+  const clave = claveProducto(nombre, opciones);
+  const productoExistente = carrito.find(item => item.clave === clave);
+
+  if (productoExistente) {
+    productoExistente.cantidad += cantidad;
+  } else {
+    carrito.push({ clave, nombre, precio, imagen, cantidad, ...opciones });
+  }
+
+  actualizarCarrito();
+}
+
+function cambiarCantidad(clave, cambio) {
+  const item = carrito.find(producto => producto.clave === clave);
+  if (!item) return;
+
+  item.cantidad += cambio;
+  if (item.cantidad <= 0) {
+    carrito = carrito.filter(producto => producto.clave !== clave);
+  }
+  actualizarCarrito();
+}
+
+function renderizarControlesTarjetas() {
+  // Los controles se renderizan dentro del detalle del producto.
+}
+
+function actualizarPanelesTarjetas() {
+  document.querySelectorAll(".tarjeta-producto").forEach(tarjeta => {
+    const nombre = tarjeta.getAttribute("data-titulo");
+    const item = carrito.find(producto => producto.nombre === nombre);
+    const cantidad = tarjeta.querySelector(".cantidad-tarjeta");
+    const panel = tarjeta.querySelector(".producto-carrito-panel");
+
+    if (!cantidad || !panel) return;
+    cantidad.textContent = item ? item.cantidad : "0";
+
+    if (item) {
+      tarjeta.classList.add("panel-carrito-visible");
+    }
+
+    if (!item && !tarjeta.classList.contains("panel-carrito-visible")) {
+      panel.innerHTML = "";
+      return;
+    }
+
+    panel.innerHTML = `
+      <div class="panel-producto-activo">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div><strong>${nombre}</strong><small>${item ? `${item.cantidad} unidad(es) · $${item.precio * item.cantidad}` : "Todavía no agregado"}</small></div>
+          ${item ? `<button type="button" class="btn btn-sm btn-link text-danger p-0 btn-quitar-producto" data-clave="${item.clave}" aria-label="Quitar ${nombre}">×</button>` : ""}
+        </div>
+      </div>
+      <div class="panel-carrito-lista">
+        ${carrito.length ? carrito.map(producto => `<span>${producto.nombre} x${producto.cantidad}</span>`).join("") : "<span>El carrito está vacío</span>"}
+      </div>
+    `;
+  });
+}
+
+function actualizarCarrito() {
+  contenedorCarrito.innerHTML = "";
+  let total = 0;
+  let cantidadTotal = 0;
+
+  if (carrito.length === 0) {
+    contenedorCarrito.innerHTML = `<p class="text-secondary">Tu carrito está vacío.</p>`;
+    contadorCarrito.textContent = "0";
+    totalCarrito.textContent = "0";
+    if (contenedorCarritoLateral) contenedorCarritoLateral.innerHTML = contenedorCarrito.innerHTML;
+    if (totalCarritoLateral) totalCarritoLateral.textContent = "0";
+    actualizarPanelesTarjetas();
+    return;
+  }
+
+  carrito.forEach((item, index) => {
+    total += item.precio * item.cantidad;
+    cantidadTotal += item.cantidad;
+
+    const div = document.createElement("div");
+    div.classList.add("d-flex", "align-items-center", "justify-content-between", "mb-3", "p-2", "border-bottom", "border-secondary");
+    div.innerHTML = `
+      <div class="d-flex align-items-center gap-3">
+        <img src="${item.imagen}" style="width: 50px; height: 50px; object-fit: contain;" class="bg-black p-1 rounded border border-secondary">
+        <div>
+          <h6 class="mb-0 fw-bold">${nombreVisibleProducto(item)}</h6>
+          <small class="text-secondary">$${item.precio} x ${item.cantidad}</small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="control-cantidad d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-light btn-cantidad" data-accion-carrito="restar" data-clave="${item.clave}">−</button>
+          <span class="fw-bold">${item.cantidad}</span>
+          <button class="btn btn-sm btn-outline-light btn-cantidad" data-accion-carrito="sumar" data-clave="${item.clave}">+</button>
+        </div>
+        <span class="fw-bold text-success">$${item.precio * item.cantidad}</span>
+        <button class="btn btn-sm btn-outline-danger btn-quitar-producto" data-clave="${item.clave}" aria-label="Quitar ${item.nombre}">×</button>
+      </div>
+    `;
+    contenedorCarrito.appendChild(div);
+  });
+
+  contadorCarrito.textContent = cantidadTotal;
+  totalCarrito.textContent = total;
+  if (contenedorCarritoLateral) contenedorCarritoLateral.innerHTML = contenedorCarrito.innerHTML;
+  if (totalCarritoLateral) totalCarritoLateral.textContent = total;
+  actualizarPanelesTarjetas();
+}
+
+function eliminarDelCarrito(index) {
+  carrito.splice(index, 1);
+  actualizarCarrito();
+}
+
+document.addEventListener("click", (e) => {
+  const botonCantidad = e.target.closest("[data-accion-carrito]");
+  if (botonCantidad) {
+    cambiarCantidad(botonCantidad.dataset.clave, botonCantidad.dataset.accionCarrito === "sumar" ? 1 : -1);
+    e.stopPropagation();
+    return;
+  }
+
+  const botonQuitar = e.target.closest(".btn-quitar-producto");
+  if (botonQuitar) {
+    carrito = carrito.filter(item => item.clave !== botonQuitar.dataset.clave);
+    actualizarCarrito();
+    actualizarDetalleCarrito();
+    e.stopPropagation();
+  }
+});
+
+renderizarControlesTarjetas();
+actualizarCarrito();
+
+// ==========================================
+// 2. FILTRADO DE CATÁLOGO (CATEGORÍAS Y MARCAS)
+// ==========================================
+const tituloCatalogo = document.getElementById("tituloCatalogo");
+
+// Filtrado de productos generales
+document.querySelectorAll(".btn-filtro-general").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const filtro = btn.getAttribute("data-filtro");
+    tituloCatalogo.textContent = filtro;
+
+    document.querySelectorAll("#contenedorTarjetas .col").forEach(col => {
+      const esGel = col.getAttribute("data-es-gel");
+      const categoria = col.getAttribute("data-categoria");
+      const marca = col.getAttribute("data-marca");
+
+      if (esGel === "true") {
+        col.classList.add("d-none"); // Oculta todos los geles
+      } else {
+        // Muestra la tarjeta si coincide con la Categoría o con la Marca seleccionada
+        if (categoria === filtro || marca === filtro) {
+          col.classList.remove("d-none");
+        } else {
+          col.classList.add("d-none");
+        }
       }
     });
   });
+});
 
-  // CONTROLADOR DEL FORMULARIO Y ENVÍO A WHATSAPP
-  const formularioPedido = document.getElementById('formulario-pedido');
-  if (formularioPedido) {
-    formularioPedido.addEventListener('submit', (e) => {
-      e.preventDefault();
+// Filtrado exclusivo de Geles por Marcas
+document.querySelectorAll(".btn-filtro-gel").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const filtroMarca = btn.getAttribute("data-filtro");
+    tituloCatalogo.textContent = "Geles Energéticos - " + filtroMarca;
 
-      if (!carrito || carrito.length === 0) {
-        alert("⚠️ El carrito está vacío. ¡Agregá algún suplemento!");
+    document.querySelectorAll("#contenedorTarjetas .col").forEach(col => {
+      const esGel = col.getAttribute("data-es-gel");
+      const marcaGel = col.getAttribute("data-marca");
+
+      if (esGel === "true" && (marcaGel === filtroMarca || !filtroMarca)) {
+        col.classList.remove("d-none");
+      } else {
+        col.classList.add("d-none");
+      }
+    });
+  });
+});
+
+// ==========================================
+// 3. MODAL DE DETALLE Y SELECTORES PARA GELES
+// ==========================================
+const modalDetalleProducto = document.getElementById("modalDetalleProducto");
+const contenedorOpcionesGel = document.getElementById("contenedorOpcionesGel");
+const selectFormulaGel = document.getElementById("selectFormulaGel");
+const selectSaborGel = document.getElementById("selectSaborGel");
+const btnAgregarModal = document.getElementById("detalleBtnAgregar");
+const detalleControlCarrito = document.getElementById("detalleControlCarrito");
+const detalleCantidad = document.getElementById("detalleCantidad");
+const detalleResumenCarrito = document.getElementById("detalleResumenCarrito");
+let cantidadDetalleSeleccionada = 1;
+
+function nombreVisibleProducto(item) {
+  return item.etiqueta || item.nombre;
+}
+
+function actualizarDetalleCarrito() {
+  if (!btnAgregarModal || !detalleCantidad || !detalleResumenCarrito) return;
+
+  const nombre = btnAgregarModal.getAttribute("data-nombre");
+  const items = carrito.filter(item => item.nombre === nombre || item.nombre.startsWith(`${nombre} (`));
+  const cantidad = items.reduce((total, item) => total + item.cantidad, 0);
+
+  detalleCantidad.textContent = cantidadDetalleSeleccionada;
+  detalleResumenCarrito.innerHTML = carrito.length
+    ? carrito.map(item => `
+        <div class="detalle-item-carrito d-flex align-items-center justify-content-between gap-2">
+          <span>${nombreVisibleProducto(item)} x${item.cantidad}</span>
+          <button type="button" class="btn btn-sm btn-link text-danger btn-quitar-producto p-0" data-clave="${item.clave}" aria-label="Quitar ${nombreVisibleProducto(item)}">×</button>
+        </div>
+      `).join("")
+    : "<span>El carrito está vacío</span>";
+}
+
+function cargarDetalleProducto(elemento) {
+  const tarjeta = elemento.closest(".tarjeta-producto");
+  const fuente = tarjeta || elemento;
+  const titulo = fuente.getAttribute("data-titulo") || fuente.getAttribute("data-nombre");
+  const precio = fuente.getAttribute("data-precio");
+  const desc = fuente.getAttribute("data-desc") || "Información del producto.";
+  const img1 = fuente.getAttribute("data-img1") || fuente.getAttribute("data-imagen");
+  const img2 = fuente.getAttribute("data-img2") || img1;
+  const img3 = fuente.getAttribute("data-img3") || img1;
+  const esGel = fuente.getAttribute("data-es-gel") || "false";
+
+  if (!titulo || !precio || !img1) return;
+
+  document.getElementById("detalleTitulo").textContent = titulo;
+  document.getElementById("detalleNombreProd").textContent = titulo;
+  document.getElementById("detallePrecioProd").textContent = precio;
+  document.getElementById("detalleDescripcion").textContent = desc;
+
+  document.getElementById("detalleImg1").src = img1;
+  document.getElementById("detalleImg2").src = img2;
+  document.getElementById("detalleImg3").src = img3;
+  document.getElementById("detalleImagenPrincipal").src = img1;
+
+  btnAgregarModal.setAttribute("data-nombre", titulo);
+  btnAgregarModal.setAttribute("data-precio", precio);
+  btnAgregarModal.setAttribute("data-imagen", img1);
+  btnAgregarModal.setAttribute("data-es-gel", esGel);
+  cantidadDetalleSeleccionada = 1;
+  actualizarDetalleCarrito();
+
+  if (esGel === "true") {
+    contenedorOpcionesGel.classList.remove("d-none");
+    selectFormulaGel.value = "";
+    selectSaborGel.value = "";
+  } else {
+    contenedorOpcionesGel.classList.add("d-none");
+  }
+}
+
+if (modalDetalleProducto) {
+  modalDetalleProducto.addEventListener("show.bs.modal", (event) => {
+    if (event.relatedTarget) cargarDetalleProducto(event.relatedTarget);
+  });
+}
+
+document.querySelectorAll(".btn-carrito").forEach(boton => {
+  boton.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    cargarDetalleProducto(boton);
+    bootstrap.Modal.getOrCreateInstance(modalDetalleProducto).show();
+  });
+});
+
+function cambiarImagenModal(nuevaSrc) {
+  document.getElementById("detalleImagenPrincipal").src = nuevaSrc;
+}
+
+// Agregar al carrito desde la ventana de detalles
+if (btnAgregarModal) {
+  btnAgregarModal.addEventListener("click", () => {
+    const esGel = btnAgregarModal.getAttribute("data-es-gel");
+    const nombreBase = btnAgregarModal.getAttribute("data-nombre");
+    let nombre = nombreBase;
+    const precio = parseFloat(btnAgregarModal.getAttribute("data-precio"));
+    const imagen = btnAgregarModal.getAttribute("data-imagen");
+
+    if (esGel === "true") {
+      const formula = selectFormulaGel.value;
+      const sabor = selectSaborGel.value;
+
+      if (!formula || !sabor) {
+        alert("Por favor elegí el Tipo de Fórmula y el Sabor antes de agregar al carrito.");
         return;
       }
 
-      const nombre = document.getElementById('pedido-nombre').value;
-      const direccion = document.getElementById('pedido-direccion').value;
-      const totalText = totalCarritoElemento ? totalCarritoElemento.textContent : "0";
+      agregarAlCarrito(nombreBase, precio, imagen, {
+        formula,
+        sabor,
+        etiqueta: `${nombreBase} (${formula} - ${sabor})`
+      }, cantidadDetalleSeleccionada);
+    } else {
+      agregarAlCarrito(nombre, precio, imagen, {}, cantidadDetalleSeleccionada);
+    }
 
-      let listaProductos = "";
-      const conteoProductos = {};
-      carrito.forEach(p => {
-        conteoProductos[p.nombre] = (conteoProductos[p.nombre] || 0) + 1;
-      });
+    const bsModal = bootstrap.Modal.getInstance(modalDetalleProducto);
+    if (bsModal) bsModal.hide();
+  });
+}
 
-      for (const [nombreProd, cantidad] of Object.entries(conteoProductos)) {
-        listaProductos += `• ${cantidad}x ${nombreProd}\n`;
-      }
+document.addEventListener("click", (e) => {
+  const control = e.target.closest("[data-accion-detalle]");
+  if (!control || !btnAgregarModal) return;
 
-      let mensajeFinal = `¡Hola Peak Performance! 🔥\n`;
-      mensajeFinal += `Quiero realizar el siguiente pedido:\n\n`;
-      mensajeFinal += `${listaProductos}\n`;
-      mensajeFinal += `💰 *Total del Pedido:* $${totalText}\n\n`;
-      mensajeFinal += `*DATOS DE ENTREGA:*\n`;
-      mensajeFinal += `👤 *Cliente:* ${nombre}\n`;
-      mensajeFinal += `📍 *Dirección:* ${direccion}\n\n`;
-      mensajeFinal += `¿Tienen stock disponible? 💪`;
-
-      const urlFinal = `https://wa.me/543813946670?text=${encodeURIComponent(mensajeFinal)}`;
-      window.open(urlFinal, '_blank');
-    });
+  if (control.dataset.accionDetalle === "sumar") {
+    cantidadDetalleSeleccionada++;
+  } else if (cantidadDetalleSeleccionada > 1) {
+    cantidadDetalleSeleccionada--;
   }
+  actualizarDetalleCarrito();
+  e.stopPropagation();
 });
+
+// ==========================================
+// 4. CIUDADES SEGÚN PROVINCIA (SELECTOR DINÁMICO)
+// ==========================================
+const ciudadesPorProvincia = {
+  "Buenos Aires": ["La Plata", "Mar del Plata", "Bahía Blanca", "San Isidro", "Tigre", "Quilmes", "Avellaneda", "Merlo", "Lanús", "Morón"],
+  "Capital Federal (CABA)": ["CABA - Centro / Microcentro", "Palermo", "Belgrano", "Caballito", "Villa Crespo", "Recoleta", "Almagro", "Flores", "Nuñez", "San Telmo"],
+  "Catamarca": ["San Fernando del Valle de Catamarca", "Andalgalá", "Tinogasta", "Fiambalá", "Belén", "Santa María"],
+  "Chaco": ["Resistencia", "Sáenz Peña", "Barranqueras", "Villa Ángela", "General San Martín"],
+  "Chubut": ["Comodoro Rivadavia", "Trelew", "Puerto Madryn", "Esquel", "Rawson"],
+  "Córdoba": ["Córdoba Capital", "Villa Carlos Paz", "Río Cuarto", "San Francisco", "Villa María", "Alta Gracia", "Cosquín"],
+  "Corrientes": ["Corrientes Capital", "Goya", "Paso de los Libres", "Curuzú Cuatiá", "Mercedes"],
+  "Entre Ríos": ["Paraná", "Concordia", "Gualeguaychú", "Concepción del Uruguay", "Villaguay"],
+  "Formosa": ["Formosa Capital", "Clorinda", "Pirané", "El Colorado"],
+  "Jujuy": ["San Salvador de Jujuy", "San Pedro de Jujuy", "Palpalá", "La Quiaca", "Tilcara"],
+  "La Pampa": ["Santa Rosa", "General Pico", "Toay", "Eduardo Castex"],
+  "La Rioja": ["La Rioja Capital", "Chilecito", "Aimogasta", "Chamical"],
+  "Mendoza": ["Mendoza Capital", "Godoy Cruz", "Guaymallén", "Las Heras", "San Rafael", "Maipú", "Luján de Cuyo"],
+  "Misiones": ["Posadas", "Oberá", "Eldorado", "Puerto Iguazú", "Apóstoles"],
+  "Neuquén": ["Neuquén Capital", "San Martín de los Andes", "Bariloche (zona)", "Cutral Có", "Plottier", "Centenario"],
+  "Río Negro": ["Viedma", "San Carlos de Bariloche", "General Roca", "Cipolletti", "Villa Regina"],
+  "Salta": ["Salta Capital", "San Ramón de la Nueva Orán", "Tartagal", "General Güemes", "Cafayate"],
+  "San Juan": ["San Juan Capital", "Rawson", "Rivadavia", "Chimbas", "Santa Lucía"],
+  "San Luis": ["San Luis Capital", "Villa Mercedes", "Merlo", "La Toma"],
+  "Santa Cruz": ["Río Gallegos", "Caleta Olivia", "El Calafate", "Pico Truncado"],
+  "Santa Fe": ["Rosario", "Santa Fe Capital", "Rafaela", "Venado Tuerto", "Reconquista", "Santo Tomé"],
+  "Santiago del Estero": ["Santiago del Estero Capital", "La Banda", "Termas de Río Hondo", "Frías"],
+  "Tierra del Fuego": ["Ushuaia", "Río Grande", "Tolhuin"],
+  "Tucumán": ["San Miguel de Tucumán", "Yerba Buena", "Tafí Viejo", "Concepción", "Banda del Río Salí", "Manantial", "Famaillá"]
+};
+
+const selectProvincia = document.getElementById("pedido-provincia");
+const selectLocalidad = document.getElementById("pedido-localidad");
+
+if (selectProvincia) {
+  selectProvincia.addEventListener("change", (e) => {
+    const provinciaSeleccionada = e.target.value;
+    const ciudades = ciudadesPorProvincia[provinciaSeleccionada] || [];
+
+    selectLocalidad.innerHTML = '<option value="" selected disabled>Seleccioná tu ciudad / localidad</option>';
+
+    if (ciudades.length > 0) {
+      selectLocalidad.removeAttribute("disabled");
+      ciudades.forEach(ciudad => {
+        const option = document.createElement("option");
+        option.value = ciudad;
+        option.textContent = ciudad;
+        selectLocalidad.appendChild(option);
+      });
+    } else {
+      selectLocalidad.setAttribute("disabled", "true");
+    }
+  });
+}
+
+// Validar DNI: Solo números
+const inputDni = document.getElementById("pedido-dni");
+if (inputDni) {
+  inputDni.addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "");
+  });
+}
+
+// Envío a WhatsApp
+if (formularioPedido) {
+  formularioPedido.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    if (carrito.length === 0) {
+      alert("Tu carrito está vacío.");
+      return;
+    }
+
+    const nombreCliente = document.getElementById("pedido-nombre").value;
+    const apellidosCliente = document.getElementById("pedido-apellidos").value;
+    const emailCliente = document.getElementById("pedido-email").value;
+    const telefonoCliente = document.getElementById("pedido-telefono").value;
+    const valorCampo = id => document.getElementById(id)?.value || "";
+    const dniCliente = valorCampo("pedido-dni");
+    const provinciaCliente = valorCampo("pedido-provincia");
+    const localidadCliente = valorCampo("pedido-localidad");
+    const cpCliente = valorCampo("pedido-cp");
+    const direccionCliente = valorCampo("pedido-direccion");
+    const notasCliente = valorCampo("pedido-notas");
+
+    let mensaje = `📦 *¡NUEVO PEDIDO - PEAK SUPLEMENTOS!* 📦\n\n`;
+
+    carrito.forEach(item => {
+      mensaje += `- ${nombreVisibleProducto(item)} (x${item.cantidad}): $${item.precio * item.cantidad}\n`;
+    });
+
+    mensaje += `\n*Total a pagar:* $${totalCarrito.textContent}\n`;
+    mensaje += `-----------------------------------\n`;
+    mensaje += `👤 *Nombre y Apellido:* ${nombreCliente} ${apellidosCliente}\n`;
+    mensaje += `📧 *Correo:* ${emailCliente}\n`;
+    mensaje += `📱 *Teléfono:* ${telefonoCliente}\n`;
+    mensaje += `🆔 *DNI:* ${dniCliente}\n`;
+    mensaje += `🌎 *País:* Argentina\n`;
+    mensaje += `📍 *Provincia:* ${provinciaCliente}\n`;
+    mensaje += `🏙️ *Localidad:* ${localidadCliente}\n`;
+    mensaje += `📮 *Código Postal:* ${cpCliente}\n`;
+    mensaje += `🏠 *Dirección:* ${direccionCliente}\n`;
+    if (notasCliente.trim() !== "") {
+      mensaje += `📝 *Notas:* ${notasCliente}\n`;
+    }
+
+    const numeroWhatsApp = "543813946670";
+    const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(urlWhatsApp, "_blank");
+  });
+}
