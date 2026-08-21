@@ -23,6 +23,14 @@ if (menuProductos && panelCarritoLateral) {
   menuProductos.addEventListener("show.bs.offcanvas", () => {
     if (window.matchMedia("(min-width: 768px)").matches) {
       bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).show();
+    } else {
+      bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).hide();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.matchMedia("(max-width: 767.98px)").matches) {
+      bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).hide();
     }
   });
 }

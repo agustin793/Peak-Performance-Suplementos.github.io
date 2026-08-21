@@ -365,7 +365,7 @@ h1, h2, h5 {
 
 @media (max-width: 767.98px) {
   .carrito-lateral {
-    width: 88vw;
+    display: none !important;
   }
 
   #menuProductos {
