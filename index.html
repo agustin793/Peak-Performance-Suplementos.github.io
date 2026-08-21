@@ -1838,9 +1838,45 @@
                 <input type="email" id="pedido-email" class="form-control bg-black text-white border-secondary" placeholder="correo@ejemplo.com" required>
               </div>
               <div class="col-md-6 mb-3">
-                <label class="form-label fw-bold text-danger">TELÉFONO SIN 0 NI 15 *</label>
-                <input type="text" id="pedido-telefono" class="form-control bg-black text-white border-secondary" placeholder="Sin 0 ni 15" required>
+                <label class="form-label fw-bold text-danger">DNI *</label>
+                <input type="text" id="pedido-dni" class="form-control bg-black text-white border-secondary" placeholder="Solo números" inputmode="numeric" required>
               </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold text-danger">TELÉFONO SIN 0 NI 15 *</label>
+                <input type="tel" id="pedido-telefono" class="form-control bg-black text-white border-secondary" placeholder="Sin 0 ni 15" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold text-danger">CÓDIGO POSTAL *</label>
+                <input type="text" id="pedido-cp" class="form-control bg-black text-white border-secondary" placeholder="Ej: 4000" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold text-danger">PROVINCIA *</label>
+                <select id="pedido-provincia" class="form-select bg-black text-white border-secondary" required>
+                  <option value="" selected disabled>Seleccioná una provincia</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold text-danger">LOCALIDAD *</label>
+                <select id="pedido-localidad" class="form-select bg-black text-white border-secondary" required disabled>
+                  <option value="" selected disabled>Primero seleccioná una provincia</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold text-danger">DIRECCIÓN DE LA CALLE *</label>
+              <input type="text" id="pedido-direccion" class="form-control bg-black text-white border-secondary" placeholder="Calle, número y piso/departamento" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold text-danger">NOTAS DEL PEDIDO (OPCIONAL)</label>
+              <textarea id="pedido-notas" class="form-control bg-black text-white border-secondary" rows="3" placeholder="Indicaciones adicionales para el pedido"></textarea>
             </div>
             
             <button type="submit" class="btn btn-success w-100 fw-bold py-2 mt-3">Finalizar Compra por WhatsApp</button>

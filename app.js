@@ -427,6 +427,13 @@ const selectProvincia = document.getElementById("pedido-provincia");
 const selectLocalidad = document.getElementById("pedido-localidad");
 
 if (selectProvincia) {
+  Object.keys(ciudadesPorProvincia).forEach(provincia => {
+    const option = document.createElement("option");
+    option.value = provincia;
+    option.textContent = provincia;
+    selectProvincia.appendChild(option);
+  });
+
   selectProvincia.addEventListener("change", (e) => {
     const provinciaSeleccionada = e.target.value;
     const ciudades = ciudadesPorProvincia[provinciaSeleccionada] || [];
@@ -465,11 +472,11 @@ if (formularioPedido) {
       return;
     }
 
-    const nombreCliente = document.getElementById("pedido-nombre").value;
-    const apellidosCliente = document.getElementById("pedido-apellidos").value;
-    const emailCliente = document.getElementById("pedido-email").value;
-    const telefonoCliente = document.getElementById("pedido-telefono").value;
     const valorCampo = id => document.getElementById(id)?.value || "";
+    const nombreCliente = valorCampo("pedido-nombre");
+    const apellidosCliente = valorCampo("pedido-apellidos");
+    const emailCliente = valorCampo("pedido-email");
+    const telefonoCliente = valorCampo("pedido-telefono");
     const dniCliente = valorCampo("pedido-dni");
     const provinciaCliente = valorCampo("pedido-provincia");
     const localidadCliente = valorCampo("pedido-localidad");
