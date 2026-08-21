@@ -21,7 +21,9 @@ const menuProductos = document.getElementById("menuProductos");
 const panelCarritoLateral = document.getElementById("panelCarritoLateral");
 if (menuProductos && panelCarritoLateral) {
   menuProductos.addEventListener("show.bs.offcanvas", () => {
-    bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).show();
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      bootstrap.Offcanvas.getOrCreateInstance(panelCarritoLateral).show();
+    }
   });
 }
 

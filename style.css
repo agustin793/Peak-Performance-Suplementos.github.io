@@ -367,4 +367,9 @@ h1, h2, h5 {
   .carrito-lateral {
     width: 88vw;
   }
+
+  #menuProductos {
+    width: 100% !important;
+    max-width: none !important;
+  }
 }
