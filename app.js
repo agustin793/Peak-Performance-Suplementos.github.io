@@ -219,32 +219,104 @@ actualizarCarrito();
 // ==========================================
 // 2. FILTRADO DE CATÁLOGO (CATEGORÍAS Y MARCAS)
 // ==========================================
+// ==========================================
+// FILTRADO DE PRODUCTOS
+// ==========================================
+let filtroActual = "";
+let tipoActual = "";
+
 const tituloCatalogo = document.getElementById("tituloCatalogo");
+const filtroTipoContainer = document.getElementById("filtroTipoContainer");
 
-// Filtrado de productos generales
+// Cuando se clickea un filtro (marca o categoría)
 document.querySelectorAll(".btn-filtro-general").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const filtro = btn.getAttribute("data-filtro");
-    tituloCatalogo.textContent = filtro;
+  btn.addEventListener("click", function() {
+    filtroActual = this.getAttribute("data-filtro");
+    tipoActual = ""; // Resetear tipo
+    
+    if (tituloCatalogo) {
+      tituloCatalogo.textContent = filtroActual;
+    }
 
-    document.querySelectorAll("#contenedorTarjetas .col").forEach(col => {
-      const esGel = col.getAttribute("data-es-gel");
-      const categoria = col.getAttribute("data-categoria");
-      const marca = col.getAttribute("data-marca");
-
-      if (esGel === "true") {
-        col.classList.add("d-none"); // Oculta todos los geles
-      } else {
-        // Muestra la tarjeta si coincide con la Categoría o con la Marca seleccionada
-        if (categoria === filtro || marca === filtro) {
-          col.classList.remove("d-none");
-        } else {
-          col.classList.add("d-none");
+    // Mostrar filtro de tipos solo si es una marca
+    const marcas = ["STAR Nutrition", "One Fit", "ENA Sport", "GenTECH", "BSN", "Xtrenght", "GOLD Nutrition"];
+    if (filtroTipoContainer) {
+      if (marcas.includes(filtroActual)) {
+        filtroTipoContainer.style.display = "block";
+        // Resetear botones de tipo
+        document.querySelectorAll(".filtro-tipo").forEach(b => {
+          b.classList.remove("active");
+        });
+        const btnTodos = document.querySelector(".filtro-tipo[data-tipo='']");
+        if (btnTodos) {
+          btnTodos.classList.add("active");
         }
+      } else {
+        filtroTipoContainer.style.display = "none";
       }
-    });
+    }
+
+    mostrarProductos();
   });
 });
+
+// Cuando se clickea un botón de tipo
+document.querySelectorAll(".filtro-tipo").forEach(btn => {
+  btn.addEventListener("click", function() {
+    tipoActual = this.getAttribute("data-tipo") || "";
+    
+    // Marcar activo
+    document.querySelectorAll(".filtro-tipo").forEach(b => {
+      b.classList.remove("active");
+    });
+    this.classList.add("active");
+    
+    mostrarProductos();
+  });
+});
+
+// Función para mostrar/ocultar productos
+function mostrarProductos() {
+  const contenedor = document.getElementById("contenedorTarjetas");
+  if (!contenedor) return;
+
+  contenedor.querySelectorAll(".col").forEach(col => {
+    const esGel = col.getAttribute("data-es-gel");
+    const categoria = col.getAttribute("data-categoria");
+    const marca = col.getAttribute("data-marca");
+
+    // Si es gel, ocultarlo siempre
+    if (esGel === "true") {
+      col.classList.add("d-none");
+      return;
+    }
+
+    // Si no hay filtro, ocultarlo
+    if (!filtroActual) {
+      col.classList.add("d-none");
+      return;
+    }
+
+    // Verificar si coincide con marca o categoría
+    let coincideFiltro = false;
+    if (categoria === filtroActual || marca === filtroActual) {
+      coincideFiltro = true;
+    }
+    
+    // Verificar tipo si hay uno seleccionado
+    let coincideTipo = true;
+    if (tipoActual) {
+      coincideTipo = (categoria === tipoActual);
+    }
+
+    // Mostrar solo si coincide con filtro Y tipo
+    if (coincideFiltro && coincideTipo) {
+      col.classList.remove("d-none");
+    } else {
+      col.classList.add("d-none");
+    }
+  });
+}
 
 // Filtrado exclusivo de Geles por Marcas
 document.querySelectorAll(".btn-filtro-gel").forEach(btn => {

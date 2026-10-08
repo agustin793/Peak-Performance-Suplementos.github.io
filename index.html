@@ -64,8 +64,8 @@
         <div class="card bg-dark text-white h-100">
           <div id="car-proteina" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner card-img-container">
-              <div class="carousel-item active"><img src="img/proteina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 1"></div>
-              <div class="carousel-item"><img src="img/proteina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 2"></div>
+              <div class="carousel-item active"><img src="img/protegoldvegetal2lb.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 1"></div>
+              <div class="carousel-item"><img src="img/prote2lbgoldvegetal.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 2"></div>
               <div class="carousel-item"><img src="img/proteina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 3"></div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#car-proteina" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
@@ -138,48 +138,65 @@
     </div>
   </section>
 
-  <div class="offcanvas offcanvas-start bg-dark text-white border-end border-danger" tabindex="-1" id="menuProductos" style="width: 100%; max-width: 600px;">
-    <div class="offcanvas-header border-bottom border-secondary">
-      <h5 class="offcanvas-title fw-bold text-danger">Catálogo de Productos</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  <div class="offcanvas offcanvas-start catalogo-sidebar" tabindex="-1" id="menuProductos" aria-labelledby="tituloMenuProductos">
+    <div class="offcanvas-header catalogo-sidebar-header">
+      <div>
+        <span class="catalogo-kicker">PEAK / CATALOGO</span>
+        <h5 class="offcanvas-title" id="tituloMenuProductos">Encontrá tu próximo nivel</h5>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar catálogo"></button>
     </div>
-    <div class="offcanvas-body p-4">
-      <p class="text-secondary mb-4 fs-6">Elegí una categoría, marca o accesorio para explorar el catálogo completo:</p>
-      
-      <div class="menu-animado menu-delay-1 mb-4">
-        <h6 class="text-danger fw-bold text-uppercase border-bottom border-danger pb-2 mb-3">💪 Categorías Principales</h6>
-        <div class="row g-2">
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Proteínas"><img src="img/icono-proteina.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Proteínas</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Creatinas"><img src="img/icono-creatina.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Creatinas</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Pre Entrenos"><img src="img/icono-preentreno.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Pre Entrenos</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Aminoácidos"><img src="img/icono-aminoacidos.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Aminoácidos</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Magnesio"><img src="img/icono-magnesio.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Magnesio</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Omega 3"><img src="img/icono-omega.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Omega 3</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Vitaminas"><img src="img/icono-vitaminas.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Vitaminas</span></button></div>
-          <div class="col-6"><button class="btn btn-dark border border-secondary text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Cafeína"><img src="img/icono-cafeina.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7">Cafeína</span></button></div>
-          <div class="col-12"><button class="btn btn-dark border border-danger text-white w-100 py-2 px-2 d-flex flex-column align-items-center justify-content-center gap-1 btn-categoria h-100" data-bs-toggle="offcanvas" data-bs-target="#menuGeles"><img src="img/icono-geles.png" class="menu-logo-img" onerror="this.style.display='none'"><span class="fw-bold fs-7 text-danger">⚡ Geles Energéticos</span></button></div>
-        </div>
+    <div class="offcanvas-body catalogo-sidebar-body">
+      <div class="catalogo-intro">
+        <span class="catalogo-pulse" aria-hidden="true"></span>
+        <div><strong>Filtro rápido</strong><small>Elegí una línea para ver sus productos.</small></div>
       </div>
 
-      <div class="menu-animado menu-delay-2 mb-4">
-        <h6 class="text-danger fw-bold text-uppercase border-bottom border-danger pb-2 mb-3">⭐ Marcas Destacadas</h6>
-        <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="STAR Nutrition"><img src="img/logo-starnutrition.png" class="brand-logo-img" onerror="this.style.display='none'"> STAR Nutrition</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="One Fit"><img src="img/logo-onefit.png" class="brand-logo-img" onerror="this.style.display='none'"> One Fit</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="ENA Sport"><img src="img/logo-enasport.png" class="brand-logo-img" onerror="this.style.display='none'"> ENA Sport</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GenTECH"><img src="img/logo-gentech.png" class="brand-logo-img" onerror="this.style.display='none'"> GenTECH</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="BSN"><img src="img/logo-bsn.png" class="brand-logo-img" onerror="this.style.display='none'"> BSN</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Xtrenght"><img src="img/logo-xtrenght.png" class="brand-logo-img" onerror="this.style.display='none'"> Xtrenght</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GOLD Nutrition"><img src="img/logo-gold.png" class="brand-logo-img" onerror="this.style.display='none'"> GOLD Nutrition</button>
-        </div>
+      <div class="catalogo-destacados">
+        <button class="catalogo-feature catalogo-feature-proteina btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Proteínas">
+          <span class="catalogo-feature-index">01</span><span><strong>Proteínas</strong><small>Recuperación y masa</small></span><span class="catalogo-arrow">→</span>
+        </button>
+        <button class="catalogo-feature catalogo-feature-creatina btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Creatinas">
+          <span class="catalogo-feature-index">02</span><span><strong>Creatinas</strong><small>Fuerza y potencia</small></span><span class="catalogo-arrow">→</span>
+        </button>
+        <button class="catalogo-feature catalogo-feature-pre btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Pre Entrenos">
+          <span class="catalogo-feature-index">03</span><span><strong>Pre entrenos</strong><small>Energía para activar</small></span><span class="catalogo-arrow">→</span>
+        </button>
       </div>
 
-      <div class="menu-animado menu-delay-3">
-        <h6 class="text-danger fw-bold text-uppercase border-bottom border-danger pb-2 mb-3">🥤 Accesorios</h6>
-        <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 d-flex align-items-center gap-2 btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Shaker"><img src="img/icono-shaker.png" class="brand-logo-img" onerror="this.style.display='none'"> Shakers</button>
+      <div class="catalogo-rule"><span>Más filtros</span></div>
+
+      <details class="catalogo-accordion" open>
+        <summary><span><b class="catalogo-summary-mark">+</b> Suplementos</span><span class="catalogo-chevron">↓</span></summary>
+        <div class="catalogo-filter-list">
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Aminoácidos"><span>Aminoácidos</span><small>AM</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Magnesio"><span>Magnesio</span><small>MG</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Omega 3"><span>Omega 3</span><small>O3</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Vitaminas"><span>Vitaminas</span><small>VT</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Cafeína"><span>Cafeína</span><small>CF</small></button>
         </div>
-      </div>
+      </details>
+
+      <details class="catalogo-accordion">
+        <summary><span><b class="catalogo-summary-mark">+</b> Marcas</span><span class="catalogo-chevron">↓</span></summary>
+        <div class="catalogo-filter-list catalogo-brand-list">
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="STAR Nutrition"><span>STAR Nutrition</span><small>SN</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="One Fit"><span>One Fit</span><small>OF</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="ENA Sport"><span>ENA Sport</span><small>ES</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GenTECH"><span>GenTECH</span><small>GT</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="BSN"><span>BSN</span><small>BSN</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Xtrenght"><span>Xtrenght</span><small>XT</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GOLD Nutrition"><span>GOLD Nutrition</span><small>GN</small></button>
+        </div>
+      </details>
+
+      <details class="catalogo-accordion">
+        <summary><span><b class="catalogo-summary-mark">+</b> Especiales</span><span class="catalogo-chevron">↓</span></summary>
+        <div class="catalogo-filter-list">
+          <button class="catalogo-filter catalogo-filter-accent btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro=""><span>Geles energéticos</span><small>GELES</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Shaker"><span>Shakers</span><small>ACC</small></button>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -201,6 +218,34 @@
           <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 5">Marca 5</button>
           <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 6">Marca 6</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end bg-dark text-white border-start border-danger" tabindex="-1" id="menuContacto" aria-labelledby="tituloContacto">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title fw-bold text-danger" id="tituloContacto">📞 Contacto</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar contacto"></button>
+    </div>
+    <div class="offcanvas-body p-4">
+      <p class="text-secondary mb-4">Estamos para ayudarte con tus consultas, pedidos y recomendaciones.</p>
+
+      <div class="d-grid gap-3">
+        <a class="btn btn-success d-flex align-items-center gap-2" href="https://wa.me/543813946670" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">💬</span>
+          <span>WhatsApp</span>
+        </a>
+        <a class="btn btn-outline-danger d-flex align-items-center gap-2" href="https://www.instagram.com/peak_suplementos_/" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">📸</span>
+          <span>Instagram</span>
+        </a>
+      </div>
+
+      <div class="border-top border-secondary mt-4 pt-4">
+        <h6 class="text-danger fw-bold text-uppercase">Información</h6>
+        <p class="mb-2">📍 Tucumán, Argentina</p>
+        <p class="mb-2">🚚 Envíos a todo el país</p>
+        <p class="mb-0 text-secondary">Respondemos tus mensajes y consultas a la brevedad.</p>
       </div>
     </div>
   </div>
@@ -229,6 +274,25 @@
           <h4 class="modal-title fw-bold text-white" id="tituloCatalogo">Suplementos</h4>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
+        
+        <!-- NUEVO: Filtro por tipo/categoría -->
+        <div class="modal-body bg-black border-bottom border-secondary pb-3" id="filtroTipoContainer" style="display: none;">
+          <div class="mb-3">
+            <p class="text-secondary mb-2 fw-bold">FILTRAR POR TIPO:</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="">Todos</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Proteínas">Proteína</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Creatinas">Creatina</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Pre Entrenos">Pre Entreno</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Aminoácidos">Aminoácidos</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Magnesio">Magnesio</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Omega 3">Omega 3</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Vitaminas">Vitaminas</button>
+              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Cafeína">Cafeína</button>
+            </div>
+          </div>
+        </div>
+        
         <div class="modal-body bg-black">
           
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3" id="contenedorTarjetas">
@@ -237,31 +301,31 @@
 <!-- ========================================== -->
 
 <div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="STAR Nutrition">
-  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro1" data-precio="6000" data-desc="Descripción de Pro1." data-img1="img/proteinas1.png" data-img2="img/proteinas1.png" data-img3="img/proteinas1.png">
-    <div class="card-img-container"><img src="img/proteinas1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro1" onerror="this.src='img/proteina.png'"></div>
+  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Proteína Body Advance 2lb" data-precio="30000" data-desc="💪 Body Advance 2lb (907g) 🥤 es una proteína de suero de leche con BCAAs, baja en grasas y carbohidratos, ideal para recuperar y ganar masa muscular. ⚡" data-img1="img/probodyadvance.png" data-img2="img/bodyadvance2.png" data-img3="img/tablabodyadvance.png">
+    <div class="card-img-container"><img src="img/probodyadvance.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína Body Advance 2lb" onerror="this.src='img/probodyadvance.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
-      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro1" data-precio="6000" data-imagen="img/proteinas1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
+      <div><h6 class="card-title fw-bold text-white">Body Advance 2lb</h6><p class="card-text text-secondary fs-7 mb-1">Body Advance - $30000</p></div>
+      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Proteína Body Advance 1lb" data-precio="30000" data-imagen="img/probodyadvance.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="One Fit">
-  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro2" data-precio="7000" data-desc="Descripción de Pro2." data-img1="img/proteinas2.png" data-img2="img/proteinas2.png" data-img3="img/proteinas2.png">
-    <div class="card-img-container"><img src="img/proteinas2.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro2" onerror="this.src='img/proteina.png'"></div>
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="One Fit 2lb">
+  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Proteína One Fit 2lb" data-precio="43000" data-desc="💪 One Fit 2lb (907g) 🥤 es una proteína de suero de leche enriquecida con aminoácidos y baja en carbohidratos, perfecta para reparar fibras y aumentar masa muscular. ⚡" data-img1="img/ProOneFit1.png" data-img2="img/proteinas2.png" data-img3="img/proteinas2.png">
+    <div class="card-img-container"><img src="img/proteinas2.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro2" onerror="this.src='img/ProOneFit1.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro2</h6><p class="card-text text-secondary fs-7 mb-1">One Fit - $7000</p></div>
-      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro2" data-precio="7000" data-imagen="img/proteinas2.png" onclick="event.stopPropagation()">Agregar al carrito</button>
+      <div><h6 class="card-title fw-bold text-white">One Fit 2lb</h6><p class="card-text text-secondary fs-7 mb-1">One Fit - $43.000</p></div>
+      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Proteína One Fit 2lb" data-precio="43000" data-imagen="img/proteinas2.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
 </div>
 
 <div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sport">
-  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro3" data-precio="8000" data-desc="Descripción de Pro3." data-img1="img/proteinas3.png" data-img2="img/proteinas3.png" data-img3="img/proteinas3.png">
-    <div class="card-img-container"><img src="img/proteinas3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro3" onerror="this.src='img/proteina.png'"></div>
+  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Gold Vegetal isolatrada 2lb" data-precio="43000" data-desc="🌱 Proteína Gold Nutrition Vegetal 2lb (907g) 🥤 es una proteína a base de plantas, sin lactosa y rica en aminoácidos, ideal para favorecer la recuperación y el desarrollo muscular. ⚡" data-img1="img/protegoldvegetal2lb.webp" data-img2="img/protegold2lb3.png" data-img3="img/prote2lbgoldvegetal.webp">
+    <div class="card-img-container"><img src="img/protegoldvegetal2lb.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína Gold Vegetal isolatrada 2lb" onerror="this.src='img/protegoldvegetal2lb.webp'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
-      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro3" data-precio="8000" data-imagen="img/proteinas3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
+      <div><h6 class="card-title fw-bold text-white">Gold Vegetal isodratada 2lb</h6><p class="card-text text-secondary fs-7 mb-1">GOLD Nutrition - $43.000</p></div>
+      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Gold Vegetal isodratada 2lb" data-precio="43000" data-imagen="img/protegoldvegetal2lb.webp" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
 </div>
