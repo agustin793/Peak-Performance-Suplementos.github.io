@@ -220,101 +220,64 @@ actualizarCarrito();
 // 2. FILTRADO DE CATÁLOGO (CATEGORÍAS Y MARCAS)
 // ==========================================
 // ==========================================
-// FILTRADO DE PRODUCTOS
+// FILTRADO DE PRODUCTOS (CATEGORÍA + MARCA)
 // ==========================================
-let filtroActual = "";
-let tipoActual = "";
+// La marca de cada producto se edita a mano en index.html con el atributo data-marca="..."
+// Marcas válidas: One Fit, Star Nutrition, ENA Sports, BSN, Optimus Nutrition, GOLD Nutrition, Xtrenght, GenTECH
+let filtroActual = "";   // categoría elegida en el menú lateral
+let marcaActual = "";    // marca elegida en el botón "Filtrar por marca"
 
 const tituloCatalogo = document.getElementById("tituloCatalogo");
-const filtroTipoContainer = document.getElementById("filtroTipoContainer");
+const filtroMarcaContainer = document.getElementById("filtroMarcaContainer");
+const btnFiltroMarca = document.getElementById("btnFiltroMarca");
 
-// Cuando se clickea un filtro (marca o categoría)
+function actualizarBotonMarca() {
+  document.querySelectorAll(".filtro-marca").forEach(b => {
+    b.classList.toggle("active", (b.getAttribute("data-marca") || "") === marcaActual);
+  });
+  if (btnFiltroMarca) {
+    btnFiltroMarca.textContent = "Filtrar por marca: " + (marcaActual || "Todas");
+  }
+}
+
+// Al elegir una categoría en el menú lateral
 document.querySelectorAll(".btn-filtro-general").forEach(btn => {
   btn.addEventListener("click", function() {
     filtroActual = this.getAttribute("data-filtro");
-    tipoActual = ""; // Resetear tipo
-    
-    if (tituloCatalogo) {
-      tituloCatalogo.textContent = filtroActual;
-    }
-
-    // Mostrar filtro de tipos solo si es una marca
-    const marcas = ["STAR Nutrition", "One Fit", "ENA Sport", "GenTECH", "BSN", "Xtrenght", "GOLD Nutrition"];
-    if (filtroTipoContainer) {
-      if (marcas.includes(filtroActual)) {
-        filtroTipoContainer.style.display = "block";
-        // Resetear botones de tipo
-        document.querySelectorAll(".filtro-tipo").forEach(b => {
-          b.classList.remove("active");
-        });
-        const btnTodos = document.querySelector(".filtro-tipo[data-tipo='']");
-        if (btnTodos) {
-          btnTodos.classList.add("active");
-        }
-      } else {
-        filtroTipoContainer.style.display = "none";
-      }
-    }
-
+    marcaActual = "";
+    if (tituloCatalogo) tituloCatalogo.textContent = filtroActual;
+    if (filtroMarcaContainer) filtroMarcaContainer.style.display = "block";
+    actualizarBotonMarca();
     mostrarProductos();
   });
 });
 
-// Cuando se clickea un botón de tipo
-document.querySelectorAll(".filtro-tipo").forEach(btn => {
+// Al elegir una marca en el botón de filtrar
+document.querySelectorAll(".filtro-marca").forEach(btn => {
   btn.addEventListener("click", function() {
-    tipoActual = this.getAttribute("data-tipo") || "";
-    
-    // Marcar activo
-    document.querySelectorAll(".filtro-tipo").forEach(b => {
-      b.classList.remove("active");
-    });
-    this.classList.add("active");
-    
+    marcaActual = this.getAttribute("data-marca") || "";
+    actualizarBotonMarca();
     mostrarProductos();
   });
 });
 
-// Función para mostrar/ocultar productos
 function mostrarProductos() {
   const contenedor = document.getElementById("contenedorTarjetas");
   if (!contenedor) return;
 
   contenedor.querySelectorAll(".col").forEach(col => {
-    const esGel = col.getAttribute("data-es-gel");
+    const esGel = col.getAttribute("data-es-gel") === "true";
     const categoria = col.getAttribute("data-categoria");
     const marca = col.getAttribute("data-marca");
 
-    // Si es gel, ocultarlo siempre
-    if (esGel === "true") {
+    if (esGel || !filtroActual) {
       col.classList.add("d-none");
       return;
     }
 
-    // Si no hay filtro, ocultarlo
-    if (!filtroActual) {
-      col.classList.add("d-none");
-      return;
-    }
-
-    // Verificar si coincide con marca o categoría
-    let coincideFiltro = false;
-    if (categoria === filtroActual || marca === filtroActual) {
-      coincideFiltro = true;
-    }
-    
-    // Verificar tipo si hay uno seleccionado
-    let coincideTipo = true;
-    if (tipoActual) {
-      coincideTipo = (categoria === tipoActual);
-    }
-
-    // Mostrar solo si coincide con filtro Y tipo
-    if (coincideFiltro && coincideTipo) {
-      col.classList.remove("d-none");
-    } else {
-      col.classList.add("d-none");
-    }
+    const coincideCategoria = categoria === filtroActual;
+    const coincideMarca = !marcaActual || marca === marcaActual;
+    col.classList.toggle("d-none", !(coincideCategoria && coincideMarca));
   });
 }
 
@@ -323,6 +286,7 @@ document.querySelectorAll(".btn-filtro-gel").forEach(btn => {
   btn.addEventListener("click", () => {
     const filtroMarca = btn.getAttribute("data-filtro");
     tituloCatalogo.textContent = "Geles Energéticos - " + filtroMarca;
+    if (filtroMarcaContainer) filtroMarcaContainer.style.display = "none";
 
     document.querySelectorAll("#contenedorTarjetas .col").forEach(col => {
       const esGel = col.getAttribute("data-es-gel");
