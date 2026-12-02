@@ -60,77 +60,32 @@
     <h2 class="text-center text-white mb-5 fw-bold">Productos Destacados</h2>
     <div class="row g-4 px-2">
 
-      <div class="col-sm-6 col-md-4">
-        <div class="card bg-dark text-white h-100">
-          <div id="car-proteina" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner card-img-container">
-              <div class="carousel-item active"><img src="img/protegoldvegetal2lb.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 1"></div>
-              <div class="carousel-item"><img src="img/prote2lbgoldvegetal.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 2"></div>
-              <div class="carousel-item"><img src="img/proteina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína 3"></div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#car-proteina" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#car-proteina" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-          </div>
+      <div class="col-sm-6 col-md-4" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sports">
+        <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Gold Vegetal isolatrada 2lb" data-precio="43000" data-desc="🌱 Proteína Gold Nutrition Vegetal 2lb (907g) 🥤 es una proteína a base de plantas, sin lactosa y rica en aminoácidos, ideal para favorecer la recuperación y el desarrollo muscular. ⚡" data-img1="img/protegoldvegetal2lb.webp" data-img2="img/protegold2lb3.png" data-img3="img/prote2lbgoldvegetal.webp">
+          <div class="card-img-container"><img src="img/protegoldvegetal2lb.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína Gold Vegetal isolatrada 2lb" onerror="this.src='img/protegoldvegetal2lb.webp'"></div>
           <div class="card-body d-flex flex-column justify-content-between">
-            <div>
-              <h5 class="card-title">Proteína</h5>
-              <p class="card-text text-secondary mb-1">Proteína premium para recuperación muscular. $25.000</p>
-              <button class="btn btn-link text-info p-0 mb-2 text-decoration-none fs-7" data-bs-toggle="collapse" data-bs-target="#desc-proteina">Ver más detalles...</button>
-              <div class="collapse" id="desc-proteina">
-                <div class="p-2 mb-2 bg-black border border-secondary rounded fs-7 text-light">Sabor Vainilla y Chocolate. Rinde 30 servicios. Ideal para tomar post-entreno.</div>
-              </div>
-            </div>
-            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Whey Protein" data-precio="25000" data-imagen="img/proteina.png">Agregar al carrito</button>
+            <div><h6 class="card-title fw-bold text-white">Gold Vegetal isodratada 2lb</h6><p class="card-text text-secondary fs-7 mb-1">GOLD Nutrition - $43.000</p></div>
+            <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Gold Vegetal isodratada 2lb" data-precio="43000" data-imagen="img/protegoldvegetal2lb.webp" onclick="event.stopPropagation()">Agregar al carrito</button>
           </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-md-4">
-        <div class="card bg-dark text-white h-100">
-          <div id="car-creatina" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner card-img-container">
-              <div class="carousel-item active"><img src="img/creatina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Creatina 1"></div>
-              <div class="carousel-item"><img src="img/creatina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Creatina 2"></div>
-              <div class="carousel-item"><img src="img/creatina.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Creatina 3"></div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#car-creatina" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#car-creatina" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-          </div>
+      <div class="col-sm-6 col-md-4" data-es-gel="false" data-categoria="Creatinas" data-marca="Ena Sports">
+        <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Creatina Ena Naranja 342grs" data-precio="28000" data-desc="🍊 Creatina ENA Monohidrato Micronizada 342g 💪 es una creatina micronizada sabor naranja, con 5g de creatina por porción, ideal para complementar tus entrenamientos y favorecer el rendimiento físico. ⚡." data-img1="img/creadest1.png" data-img2="img/creadest2.webp" data-img3="img/creadest3.webp">
+          <div class="card-img-container"><img src="img/creadest1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Creatina Ena Naranja 342grs" onerror="this.src='img/creatina.png'"></div>
           <div class="card-body d-flex flex-column justify-content-between">
-            <div>
-              <h5 class="card-title">Creatina</h5>
-              <p class="card-text text-secondary mb-1">Más fuerza y rendimiento en cada entrenamiento. $18.000</p>
-              <button class="btn btn-link text-info p-0 mb-2 text-decoration-none fs-7" data-bs-toggle="collapse" data-bs-target="#desc-creatina">Ver más detalles...</button>
-              <div class="collapse" id="desc-creatina">
-                <div class="p-2 mb-2 bg-black border border-secondary rounded fs-7 text-light">100% pura y micronizada. Rinde 60 servicios. Ideal para aumento de fuerza.</div>
-              </div>
-            </div>
-            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Creatina" data-precio="18000" data-imagen="img/creatina.png">Agregar al carrito</button>
+            <div><h6 class="card-title fw-bold text-white">Creatina Ena Naranja 342grs</h6><p class="card-text text-secondary fs-7 mb-1">Ena Sports - $28.000</p></div>
+            <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Creatina Ena Naranja 342grs" data-precio="28000" data-imagen="img/creadest1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
           </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-md-4 mx-auto">
-        <div class="card bg-dark text-white h-100">
-          <div id="car-preentreno" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner card-img-container">
-              <div class="carousel-item active"><img src="img/preentreno.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre 1"></div>
-              <div class="carousel-item"><img src="img/preentreno.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre 2"></div>
-              <div class="carousel-item"><img src="img/preentreno.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre 3"></div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#car-preentreno" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-            <button class="carousel-control-next" type="button" data-bs-target="#car-preentreno" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-          </div>
+      <div class="col-sm-6 col-md-4 mx-auto" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="Star Nutrition">
+        <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Cafeina ENA" data-precio="16000" data-desc="🍊☕ Cafeína ENA 200mg (60 cápsulas) ⚡ es un suplemento a base de cafeína, diseñado para favorecer la concentración, el enfoque y la resistencia durante la actividad física. 💪" data-img1="img/predest1.png" data-img2="img/predest2.jpg" data-img3="img/predest3.jpg">
+          <div class="card-img-container"><img src="img/predest1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Cafeina ENA" onerror="this.src='img/preentreno.png'"></div>
           <div class="card-body d-flex flex-column justify-content-between">
-            <div>
-              <h5 class="card-title">Pre Entreno</h5>
-              <p class="card-text text-secondary mb-1">Energía explosiva para entrenamientos intensos. $22.000</p>
-              <button class="btn btn-link text-info p-0 mb-2 text-decoration-none fs-7" data-bs-toggle="collapse" data-bs-target="#desc-preentreno">Ver más detalles...</button>
-              <div class="collapse" id="desc-preentreno">
-                <div class="p-2 mb-2 bg-black border border-secondary rounded fs-7 text-light">Fórmula extrema con cafeína, beta-alanina y citrulina.</div>
-              </div>
-            </div>
-            <button class="btn btn-success btn-carrito w-100 mt-2" data-nombre="Pre Entreno" data-precio="22000" data-imagen="img/preentreno.png">Agregar al carrito</button>
+            <div><h6 class="card-title fw-bold text-white">Cafeina ENA</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $16.000</p></div>
+            <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Cafeina ENA" data-precio="16000" data-imagen="img/predest1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
           </div>
         </div>
       </div>
@@ -178,23 +133,10 @@
       </details>
 
       <details class="catalogo-accordion">
-        <summary><span><b class="catalogo-summary-mark">+</b> Marcas</span><span class="catalogo-chevron">↓</span></summary>
-        <div class="catalogo-filter-list catalogo-brand-list">
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="STAR Nutrition"><span>STAR Nutrition</span><small>SN</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="One Fit"><span>One Fit</span><small>OF</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="ENA Sport"><span>ENA Sport</span><small>ES</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GenTECH"><span>GenTECH</span><small>GT</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="BSN"><span>BSN</span><small>BSN</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Xtrenght"><span>Xtrenght</span><small>XT</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="GOLD Nutrition"><span>GOLD Nutrition</span><small>GN</small></button>
-        </div>
-      </details>
-
-      <details class="catalogo-accordion">
         <summary><span><b class="catalogo-summary-mark">+</b> Especiales</span><span class="catalogo-chevron">↓</span></summary>
         <div class="catalogo-filter-list">
           <button class="catalogo-filter catalogo-filter-accent btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro=""><span>Geles energéticos</span><small>GELES</small></button>
-          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Shaker"><span>Shakers</span><small>ACC</small></button>
+          <button class="catalogo-filter btn-filtro-general" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Shakers"><span>Shakers</span><small>ACC</small></button>
         </div>
       </details>
     </div>
@@ -211,12 +153,13 @@
       <div class="mb-4">
         <h6 class="text-danger fw-bold text-uppercase border-bottom border-danger pb-2 mb-3">🏷️ MARCAS DE GELES</h6>
         <div class="d-flex flex-wrap gap-2">
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 1">Marca 1</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 2">Marca 2</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 3">Marca 3</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 4">Marca 4</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 5">Marca 5</button>
-          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 6">Marca 6</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 1">Mervick</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 2">Ultratech</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 3">Nutremax</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 4">226ears</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 5">Santa.M</button>
+          <button class="btn btn-outline-danger btn-sm rounded-pill px-3 py-2 btn-filtro-gel" data-bs-toggle="modal" data-bs-target="#modalCatalogo" data-filtro="Marca 6">GU</button>
+          
         </div>
       </div>
     </div>
@@ -275,24 +218,24 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         
-        <!-- NUEVO: Filtro por tipo/categoría -->
-        <div class="modal-body bg-black border-bottom border-secondary pb-3" id="filtroTipoContainer" style="display: none;">
-          <div class="mb-3">
-            <p class="text-secondary mb-2 fw-bold">FILTRAR POR TIPO:</p>
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="">Todos</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Proteínas">Proteína</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Creatinas">Creatina</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Pre Entrenos">Pre Entreno</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Aminoácidos">Aminoácidos</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Magnesio">Magnesio</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Omega 3">Omega 3</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Vitaminas">Vitaminas</button>
-              <button type="button" class="btn btn-sm btn-outline-danger filtro-tipo" data-tipo="Cafeína">Cafeína</button>
-            </div>
+        <!-- Filtro por marca -->
+        <div class="bg-black border-bottom border-secondary px-3 py-3" id="filtroMarcaContainer" style="display: none;">
+          <div class="dropdown">
+            <button class="btn btn-outline-danger dropdown-toggle" type="button" id="btnFiltroMarca" data-bs-toggle="dropdown" aria-expanded="false">Filtrar por marca: Todas</button>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="btnFiltroMarca">
+              <li><button type="button" class="dropdown-item filtro-marca active" data-marca="">Todas las marcas</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="One Fit">One Fit</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="Star Nutrition">Star Nutrition</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="ENA Sports">ENA Sports</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="BSN">BSN</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="Optimus Nutrition">Optimus Nutrition</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="GOLD Nutrition">GOLD Nutrition</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="Xtrenght">Xtrenght</button></li>
+              <li><button type="button" class="dropdown-item filtro-marca" data-marca="GenTECH">GenTECH</button></li>
+            </ul>
           </div>
         </div>
-        
+
         <div class="modal-body bg-black">
           
           <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3" id="contenedorTarjetas">
@@ -300,7 +243,7 @@
 <!-- 1. PROTEÍNAS (Pro1 a Pro15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Proteína Body Advance 2lb" data-precio="30000" data-desc="💪 Body Advance 2lb (907g) 🥤 es una proteína de suero de leche con BCAAs, baja en grasas y carbohidratos, ideal para recuperar y ganar masa muscular. ⚡" data-img1="img/probodyadvance.png" data-img2="img/bodyadvance2.png" data-img3="img/tablabodyadvance.png">
     <div class="card-img-container"><img src="img/probodyadvance.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína Body Advance 2lb" onerror="this.src='img/probodyadvance.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
@@ -310,7 +253,7 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="One Fit 2lb">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="One Fit">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Proteína One Fit 2lb" data-precio="43000" data-desc="💪 One Fit 2lb (907g) 🥤 es una proteína de suero de leche enriquecida con aminoácidos y baja en carbohidratos, perfecta para reparar fibras y aumentar masa muscular. ⚡" data-img1="img/ProOneFit1.png" data-img2="img/proteinas2.png" data-img3="img/proteinas2.png">
     <div class="card-img-container"><img src="img/proteinas2.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro2" onerror="this.src='img/ProOneFit1.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
@@ -320,7 +263,7 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Gold Vegetal isolatrada 2lb" data-precio="43000" data-desc="🌱 Proteína Gold Nutrition Vegetal 2lb (907g) 🥤 es una proteína a base de plantas, sin lactosa y rica en aminoácidos, ideal para favorecer la recuperación y el desarrollo muscular. ⚡" data-img1="img/protegoldvegetal2lb.webp" data-img2="img/protegold2lb3.png" data-img3="img/prote2lbgoldvegetal.webp">
     <div class="card-img-container"><img src="img/protegoldvegetal2lb.webp" class="d-block w-100 h-100" style="object-fit: contain;" alt="Proteína Gold Vegetal isolatrada 2lb" onerror="this.src='img/protegoldvegetal2lb.webp'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
@@ -370,11 +313,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro8" data-precio="13000" data-desc="Descripción de Pro8." data-img1="img/proteinas8.png" data-img2="img/proteinas8.png" data-img3="img/proteinas8.png">
     <div class="card-img-container"><img src="img/proteinas8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro8" onerror="this.src='img/proteina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pro8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro8" data-precio="13000" data-imagen="img/proteinas8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -390,11 +333,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro10" data-precio="15000" data-desc="Descripción de Pro10." data-img1="img/proteinas10.png" data-img2="img/proteinas10.png" data-img3="img/proteinas10.png">
     <div class="card-img-container"><img src="img/proteinas10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro10" onerror="this.src='img/proteina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pro10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro10" data-precio="15000" data-imagen="img/proteinas10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -440,11 +383,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Proteínas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pro15" data-precio="20000" data-desc="Descripción de Pro15." data-img1="img/proteinas15.png" data-img2="img/proteinas15.png" data-img3="img/proteinas15.png">
     <div class="card-img-container"><img src="img/proteinas15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pro15" onerror="this.src='img/proteina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pro15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pro15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pro15" data-precio="20000" data-imagen="img/proteinas15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -454,15 +397,15 @@
 <!-- 2. CREATINAS (Crea1 a Crea15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="STAR Nutrition">
-  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea1" data-precio="6000" data-desc="Descripción de Crea1." data-img1="img/creatinas1.png" data-img2="img/creatinas1.png" data-img3="img/creatinas1.png">
-    <div class="card-img-container"><img src="img/creatinas1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Crea1" onerror="this.src='img/creatina.png'"></div>
-    <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Crea1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
-      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Crea1" data-precio="6000" data-imagen="img/creatinas1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
-    </div>
-  </div>
-</div>
+<div class="col col-sm-6 col-md-4 d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="Ena Sports">
+        <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Creatina Ena Naranja 342grs" data-precio="28000" data-desc="🍊 Creatina ENA Monohidrato Micronizada 342g 💪 es una creatina micronizada sabor naranja, con 5g de creatina por porción, ideal para complementar tus entrenamientos y favorecer el rendimiento físico. ⚡." data-img1="img/creadest1.png" data-img2="img/creadest2.webp" data-img3="img/creadest3.webp">
+          <div class="card-img-container"><img src="img/creadest1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Creatina Ena Naranja 342grs" onerror="this.src='img/creatina.png'"></div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div><h6 class="card-title fw-bold text-white">Creatina Ena Naranja 342grs</h6><p class="card-text text-secondary fs-7 mb-1">Ena Sports - $28.000</p></div>
+            <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Creatina Ena Naranja 342grs" data-precio="28000" data-imagen="img/creadest1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
 
 <div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="One Fit">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea2" data-precio="7000" data-desc="Descripción de Crea2." data-img1="img/creatinas2.png" data-img2="img/creatinas2.png" data-img3="img/creatinas2.png">
@@ -474,11 +417,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea3" data-precio="8000" data-desc="Descripción de Crea3." data-img1="img/creatinas3.png" data-img2="img/creatinas3.png" data-img3="img/creatinas3.png">
     <div class="card-img-container"><img src="img/creatinas3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Crea3" onerror="this.src='img/creatina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Crea3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Crea3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Crea3" data-precio="8000" data-imagen="img/creatinas3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -524,11 +467,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea8" data-precio="13000" data-desc="Descripción de Crea8." data-img1="img/creatinas8.png" data-img2="img/creatinas8.png" data-img3="img/creatinas8.png">
     <div class="card-img-container"><img src="img/creatinas8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Crea8" onerror="this.src='img/creatina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Crea8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Crea8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Crea8" data-precio="13000" data-imagen="img/creatinas8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -544,11 +487,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea10" data-precio="15000" data-desc="Descripción de Crea10." data-img1="img/creatinas10.png" data-img2="img/creatinas10.png" data-img3="img/creatinas10.png">
     <div class="card-img-container"><img src="img/creatinas10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Crea10" onerror="this.src='img/creatina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Crea10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Crea10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Crea10" data-precio="15000" data-imagen="img/creatinas10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -594,11 +537,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Creatinas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Crea15" data-precio="20000" data-desc="Descripción de Crea15." data-img1="img/creatinas15.png" data-img2="img/creatinas15.png" data-img3="img/creatinas15.png">
     <div class="card-img-container"><img src="img/creatinas15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Crea15" onerror="this.src='img/creatina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Crea15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Crea15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Crea15" data-precio="20000" data-imagen="img/creatinas15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -608,15 +551,15 @@
 <!-- 3. PRE ENTRENOS (Pre1 a Pre15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="STAR Nutrition">
-  <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre1" data-precio="6000" data-desc="Descripción de Pre1." data-img1="img/preentrenos1.png" data-img2="img/preentrenos1.png" data-img3="img/preentrenos1.png">
-    <div class="card-img-container"><img src="img/preentrenos1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre1" onerror="this.src='img/preentreno.png'"></div>
-    <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pre1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
-      <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pre1" data-precio="6000" data-imagen="img/preentrenos1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
-    </div>
-  </div>
-</div>
+<div class="col col-sm-6 col-md-4 mx-auto d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="Star Nutrition">
+        <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Cafeina ENA" data-precio="16000" data-desc="🍊☕ Cafeína ENA 200mg (60 cápsulas) ⚡ es un suplemento a base de cafeína, diseñado para favorecer la concentración, el enfoque y la resistencia durante la actividad física. 💪" data-img1="img/predest1.png" data-img2="img/predest2.jpg" data-img3="img/predest3.jpg">
+          <div class="card-img-container"><img src="img/predest1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Cafeina ENA" onerror="this.src='img/preentreno.png'"></div>
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div><h6 class="card-title fw-bold text-white">Cafeina ENA</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $16.000</p></div>
+            <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Cafeina ENA" data-precio="16000" data-imagen="img/predest1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
+          </div>
+        </div>
+      </div>
 
 <div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="One Fit">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre2" data-precio="7000" data-desc="Descripción de Pre2." data-img1="img/preentrenos2.png" data-img2="img/preentrenos2.png" data-img3="img/preentrenos2.png">
@@ -628,11 +571,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre3" data-precio="8000" data-desc="Descripción de Pre3." data-img1="img/preentrenos3.png" data-img2="img/preentrenos3.png" data-img3="img/preentrenos3.png">
     <div class="card-img-container"><img src="img/preentrenos3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre3" onerror="this.src='img/preentreno.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pre3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pre3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pre3" data-precio="8000" data-imagen="img/preentrenos3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -678,11 +621,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre8" data-precio="13000" data-desc="Descripción de Pre8." data-img1="img/preentrenos8.png" data-img2="img/preentrenos8.png" data-img3="img/preentrenos8.png">
     <div class="card-img-container"><img src="img/preentrenos8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre8" onerror="this.src='img/preentreno.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pre8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pre8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pre8" data-precio="13000" data-imagen="img/preentrenos8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -698,11 +641,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre10" data-precio="15000" data-desc="Descripción de Pre10." data-img1="img/preentrenos10.png" data-img2="img/preentrenos10.png" data-img3="img/preentrenos10.png">
     <div class="card-img-container"><img src="img/preentrenos10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre10" onerror="this.src='img/preentreno.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pre10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pre10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pre10" data-precio="15000" data-imagen="img/preentrenos10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -748,11 +691,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Pre Entrenos" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Pre15" data-precio="20000" data-desc="Descripción de Pre15." data-img1="img/preentrenos15.png" data-img2="img/preentrenos15.png" data-img3="img/preentrenos15.png">
     <div class="card-img-container"><img src="img/preentrenos15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Pre15" onerror="this.src='img/preentreno.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Pre15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Pre15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Pre15" data-precio="20000" data-imagen="img/preentrenos15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -762,11 +705,11 @@
 <!-- 4. AMINOÁCIDOS (Ami1 a Ami15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ami1" data-precio="6000" data-desc="Descripción de Ami1." data-img1="img/aminoacidos1.png" data-img2="img/aminoacidos1.png" data-img3="img/aminoacidos1.png">
     <div class="card-img-container"><img src="img/aminoacidos1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ami1" onerror="this.src='img/aminoacido.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ami1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ami1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ami1" data-precio="6000" data-imagen="img/aminoacidos1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -782,11 +725,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ami3" data-precio="8000" data-desc="Descripción de Ami3." data-img1="img/aminoacidos3.png" data-img2="img/aminoacidos3.png" data-img3="img/aminoacidos3.png">
     <div class="card-img-container"><img src="img/aminoacidos3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ami3" onerror="this.src='img/aminoacido.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ami3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ami3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ami3" data-precio="8000" data-imagen="img/aminoacidos3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -832,11 +775,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ami8" data-precio="13000" data-desc="Descripción de Ami8." data-img1="img/aminoacidos8.png" data-img2="img/aminoacidos8.png" data-img3="img/aminoacidos8.png">
     <div class="card-img-container"><img src="img/aminoacidos8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ami8" onerror="this.src='img/aminoacido.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ami8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ami8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ami8" data-precio="13000" data-imagen="img/aminoacidos8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -852,11 +795,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ami10" data-precio="15000" data-desc="Descripción de Ami10." data-img1="img/aminoacidos10.png" data-img2="img/aminoacidos10.png" data-img3="img/aminoacidos10.png">
     <div class="card-img-container"><img src="img/aminoacidos10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ami10" onerror="this.src='img/aminoacido.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ami10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ami10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ami10" data-precio="15000" data-imagen="img/aminoacidos10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -902,11 +845,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Aminoácidos" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ami15" data-precio="20000" data-desc="Descripción de Ami15." data-img1="img/aminoacidos15.png" data-img2="img/aminoacidos15.png" data-img3="img/aminoacidos15.png">
     <div class="card-img-container"><img src="img/aminoacidos15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ami15" onerror="this.src='img/aminoacido.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ami15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ami15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ami15" data-precio="20000" data-imagen="img/aminoacidos15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -916,11 +859,11 @@
 <!-- 5. MAGNESIO (Mag1 a Mag15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Mag1" data-precio="6000" data-desc="Descripción de Mag1." data-img1="img/magnesio1.png" data-img2="img/magnesio1.png" data-img3="img/magnesio1.png">
     <div class="card-img-container"><img src="img/magnesio1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Mag1" onerror="this.src='img/magnesio.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Mag1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Mag1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Mag1" data-precio="6000" data-imagen="img/magnesio1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -936,11 +879,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Mag3" data-precio="8000" data-desc="Descripción de Mag3." data-img1="img/magnesio3.png" data-img2="img/magnesio3.png" data-img3="img/magnesio3.png">
     <div class="card-img-container"><img src="img/magnesio3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Mag3" onerror="this.src='img/magnesio.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Mag3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Mag3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Mag3" data-precio="8000" data-imagen="img/magnesio3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -986,11 +929,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Mag8" data-precio="13000" data-desc="Descripción de Mag8." data-img1="img/magnesio8.png" data-img2="img/magnesio8.png" data-img3="img/magnesio8.png">
     <div class="card-img-container"><img src="img/magnesio8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Mag8" onerror="this.src='img/magnesio.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Mag8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Mag8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Mag8" data-precio="13000" data-imagen="img/magnesio8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1006,11 +949,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Mag10" data-precio="15000" data-desc="Descripción de Mag10." data-img1="img/magnesio10.png" data-img2="img/magnesio10.png" data-img3="img/magnesio10.png">
     <div class="card-img-container"><img src="img/magnesio10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Mag10" onerror="this.src='img/magnesio.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Mag10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Mag10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Mag10" data-precio="15000" data-imagen="img/magnesio10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1056,11 +999,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Magnesio" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Mag15" data-precio="20000" data-desc="Descripción de Mag15." data-img1="img/magnesio15.png" data-img2="img/magnesio15.png" data-img3="img/magnesio15.png">
     <div class="card-img-container"><img src="img/magnesio15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Mag15" onerror="this.src='img/magnesio.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Mag15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Mag15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Mag15" data-precio="20000" data-imagen="img/magnesio15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1070,11 +1013,11 @@
 <!-- 6. OMEGA 3 (Ome1 a Ome15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ome1" data-precio="6000" data-desc="Descripción de Ome1." data-img1="img/omega31.png" data-img2="img/omega31.png" data-img3="img/omega31.png">
     <div class="card-img-container"><img src="img/omega31.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ome1" onerror="this.src='img/omega3.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ome1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ome1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ome1" data-precio="6000" data-imagen="img/omega31.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1090,11 +1033,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ome3" data-precio="8000" data-desc="Descripción de Ome3." data-img1="img/omega33.png" data-img2="img/omega33.png" data-img3="img/omega33.png">
     <div class="card-img-container"><img src="img/omega33.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ome3" onerror="this.src='img/omega3.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ome3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ome3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ome3" data-precio="8000" data-imagen="img/omega33.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1140,11 +1083,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ome8" data-precio="13000" data-desc="Descripción de Ome8." data-img1="img/omega38.png" data-img2="img/omega38.png" data-img3="img/omega38.png">
     <div class="card-img-container"><img src="img/omega38.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ome8" onerror="this.src='img/omega3.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ome8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ome8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ome8" data-precio="13000" data-imagen="img/omega38.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1160,11 +1103,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ome10" data-precio="15000" data-desc="Descripción de Ome10." data-img1="img/omega310.png" data-img2="img/omega310.png" data-img3="img/omega310.png">
     <div class="card-img-container"><img src="img/omega310.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ome10" onerror="this.src='img/omega3.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ome10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ome10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ome10" data-precio="15000" data-imagen="img/omega310.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1210,11 +1153,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Omega 3" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Ome15" data-precio="20000" data-desc="Descripción de Ome15." data-img1="img/omega315.png" data-img2="img/omega315.png" data-img3="img/omega315.png">
     <div class="card-img-container"><img src="img/omega315.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Ome15" onerror="this.src='img/omega3.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Ome15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Ome15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Ome15" data-precio="20000" data-imagen="img/omega315.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1224,11 +1167,11 @@
 <!-- VITAMINAS (Vit1 a Vit15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Vit1" data-precio="6000" data-desc="Descripción de Vit1." data-img1="img/vitaminas1.png" data-img2="img/vitaminas1.png" data-img3="img/vitaminas1.png">
     <div class="card-img-container"><img src="img/vitaminas1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Vit1" onerror="this.src='img/vitamina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Vit1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Vit1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Vit1" data-precio="6000" data-imagen="img/vitaminas1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1244,11 +1187,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Vit3" data-precio="8000" data-desc="Descripción de Vit3." data-img1="img/vitaminas3.png" data-img2="img/vitaminas3.png" data-img3="img/vitaminas3.png">
     <div class="card-img-container"><img src="img/vitaminas3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Vit3" onerror="this.src='img/vitamina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Vit3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Vit3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Vit3" data-precio="8000" data-imagen="img/vitaminas3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1294,11 +1237,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Vit8" data-precio="13000" data-desc="Descripción de Vit8." data-img1="img/vitaminas8.png" data-img2="img/vitaminas8.png" data-img3="img/vitaminas8.png">
     <div class="card-img-container"><img src="img/vitaminas8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Vit8" onerror="this.src='img/vitamina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Vit8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Vit8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Vit8" data-precio="13000" data-imagen="img/vitaminas8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1314,11 +1257,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Vit10" data-precio="15000" data-desc="Descripción de Vit10." data-img1="img/vitaminas10.png" data-img2="img/vitaminas10.png" data-img3="img/vitaminas10.png">
     <div class="card-img-container"><img src="img/vitaminas10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Vit10" onerror="this.src='img/vitamina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Vit10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Vit10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Vit10" data-precio="15000" data-imagen="img/vitaminas10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1364,11 +1307,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Vitaminas" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Vit15" data-precio="20000" data-desc="Descripción de Vit15." data-img1="img/vitaminas15.png" data-img2="img/vitaminas15.png" data-img3="img/vitaminas15.png">
     <div class="card-img-container"><img src="img/vitaminas15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Vit15" onerror="this.src='img/vitamina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Vit15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Vit15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Vit15" data-precio="20000" data-imagen="img/vitaminas15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1378,11 +1321,11 @@
 <!-- CAFEÍNA (Caf1 a Caf15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Caf1" data-precio="6000" data-desc="Descripción de Caf1." data-img1="img/cafeina1.png" data-img2="img/cafeina1.png" data-img3="img/cafeina1.png">
     <div class="card-img-container"><img src="img/cafeina1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Caf1" onerror="this.src='img/cafeina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Caf1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Caf1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Caf1" data-precio="6000" data-imagen="img/cafeina1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1398,11 +1341,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Caf3" data-precio="8000" data-desc="Descripción de Caf3." data-img1="img/cafeina3.png" data-img2="img/cafeina3.png" data-img3="img/cafeina3.png">
     <div class="card-img-container"><img src="img/cafeina3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Caf3" onerror="this.src='img/cafeina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Caf3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Caf3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Caf3" data-precio="8000" data-imagen="img/cafeina3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1448,11 +1391,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Caf8" data-precio="13000" data-desc="Descripción de Caf8." data-img1="img/cafeina8.png" data-img2="img/cafeina8.png" data-img3="img/cafeina8.png">
     <div class="card-img-container"><img src="img/cafeina8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Caf8" onerror="this.src='img/cafeina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Caf8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Caf8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Caf8" data-precio="13000" data-imagen="img/cafeina8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1468,11 +1411,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Caf10" data-precio="15000" data-desc="Descripción de Caf10." data-img1="img/cafeina10.png" data-img2="img/cafeina10.png" data-img3="img/cafeina10.png">
     <div class="card-img-container"><img src="img/cafeina10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Caf10" onerror="this.src='img/cafeina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Caf10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Caf10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Caf10" data-precio="15000" data-imagen="img/cafeina10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1518,11 +1461,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Cafeína" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Caf15" data-precio="20000" data-desc="Descripción de Caf15." data-img1="img/cafeina15.png" data-img2="img/cafeina15.png" data-img3="img/cafeina15.png">
     <div class="card-img-container"><img src="img/cafeina15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Caf15" onerror="this.src='img/cafeina.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Caf15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Caf15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Caf15" data-precio="20000" data-imagen="img/cafeina15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1532,11 +1475,11 @@
 <!-- SHAKERS (Sha1 a Sha15) -->
 <!-- ========================================== -->
 
-<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Sha1" data-precio="6000" data-desc="Descripción de Sha1." data-img1="img/shakers1.png" data-img2="img/shakers1.png" data-img3="img/shakers1.png">
     <div class="card-img-container"><img src="img/shakers1.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Sha1" onerror="this.src='img/shaker.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Sha1</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $6000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Sha1</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $6000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Sha1" data-precio="6000" data-imagen="img/shakers1.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1552,11 +1495,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Sha3" data-precio="8000" data-desc="Descripción de Sha3." data-img1="img/shakers3.png" data-img2="img/shakers3.png" data-img3="img/shakers3.png">
     <div class="card-img-container"><img src="img/shakers3.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Sha3" onerror="this.src='img/shaker.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Sha3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $8000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Sha3</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $8000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Sha3" data-precio="8000" data-imagen="img/shakers3.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1602,11 +1545,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Sha8" data-precio="13000" data-desc="Descripción de Sha8." data-img1="img/shakers8.png" data-img2="img/shakers8.png" data-img3="img/shakers8.png">
     <div class="card-img-container"><img src="img/shakers8.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Sha8" onerror="this.src='img/shaker.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Sha8</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $13000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Sha8</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $13000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Sha8" data-precio="13000" data-imagen="img/shakers8.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1622,11 +1565,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="ENA Sport">
+<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="ENA Sports">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Sha10" data-precio="15000" data-desc="Descripción de Sha10." data-img1="img/shakers10.png" data-img2="img/shakers10.png" data-img3="img/shakers10.png">
     <div class="card-img-container"><img src="img/shakers10.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Sha10" onerror="this.src='img/shaker.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Sha10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sport - $15000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Sha10</h6><p class="card-text text-secondary fs-7 mb-1">ENA Sports - $15000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Sha10" data-precio="15000" data-imagen="img/shakers10.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
@@ -1672,11 +1615,11 @@
   </div>
 </div>
 
-<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="STAR Nutrition">
+<div class="col d-none" data-es-gel="false" data-categoria="Shakers" data-marca="Star Nutrition">
   <div class="card bg-dark text-white h-100 hover-danger tarjeta-producto" data-bs-toggle="modal" data-bs-target="#modalDetalleProducto" data-es-gel="false" data-titulo="Sha15" data-precio="20000" data-desc="Descripción de Sha15." data-img1="img/shakers15.png" data-img2="img/shakers15.png" data-img3="img/shakers15.png">
     <div class="card-img-container"><img src="img/shakers15.png" class="d-block w-100 h-100" style="object-fit: contain;" alt="Sha15" onerror="this.src='img/shaker.png'"></div>
     <div class="card-body d-flex flex-column justify-content-between">
-      <div><h6 class="card-title fw-bold text-white">Sha15</h6><p class="card-text text-secondary fs-7 mb-1">STAR Nutrition - $20000</p></div>
+      <div><h6 class="card-title fw-bold text-white">Sha15</h6><p class="card-text text-secondary fs-7 mb-1">Star Nutrition - $20000</p></div>
       <button type="button" class="btn btn-sm btn-success btn-carrito w-100 mt-2" data-nombre="Sha15" data-precio="20000" data-imagen="img/shakers15.png" onclick="event.stopPropagation()">Agregar al carrito</button>
     </div>
   </div>
